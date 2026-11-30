@@ -8,11 +8,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ICM SO Mobile" />
-  <meta name="mbg-app-version" content="26.11.003" />
+  <meta name="mbg-app-version" content="26.11.004" />
   <link id="pwaManifestLink" rel="manifest" href="" />
   <link id="pwaAppleIcon" rel="apple-touch-icon" href="" />
   <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231e3a8a'/%3E%3Ctext x='96' y='92' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='56' fill='%23ffffff'%3EICM%3C/text%3E%3Ctext x='96' y='142' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='40' fill='%2393c5fd'%3ESO%3C/text%3E%3C/svg%3E" />
   <title>Aplikasi Stock Opname - PT INDOCHEM CIPTA MANDIRI (ICM)</title>
+  <script>
+    // Mode offline: halaman bisa dibuka tanpa sinyal (wajib hosting HTTPS)
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW gagal:', e));
+    }
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- SheetJS for Excel Export/Import -->
@@ -3606,12 +3612,30 @@
           payload: cleanPayload
         });
       }
+      let saved = true;
       try {
         localStorage.setItem(storageKey, JSON.stringify(list));
-      } catch (e) {}
+      } catch (e) {
+        saved = false;
+        alert('PERINGATAN: Memori HP penuh, inputan tidak bisa disimpan ke antrean. Segera cari sinyal dan hubungi Admin.');
+      }
       if (bCode === getActiveBranchCode()) {
         offlineSyncQueue = list;
         updateOfflineQueueBadgeUI();
+      }
+      return saved;
+    }
+
+    // Inputan yang ditolak server disimpan di sini agar tidak hilang diam-diam
+    const REJECTED_QUEUE_KEY = 'ika_so_rejected_queue_v1';
+    function saveRejectedItem(payload, reason) {
+      try {
+        const list = JSON.parse(localStorage.getItem(REJECTED_QUEUE_KEY) || '[]');
+        list.push({ payload, reason, rejectedAt: new Date().toISOString() });
+        localStorage.setItem(REJECTED_QUEUE_KEY, JSON.stringify(list.slice(-500)));
+        return true;
+      } catch (e) {
+        return false;
       }
     }
 
@@ -10783,7 +10807,7 @@
       } catch (e) {}
     }
 
-    const DEFAULT_APP_BUILD_NUMBER = '003';
+    const DEFAULT_APP_BUILD_NUMBER = '004';
 
     function getDynamicAppVersionCode() {
       const metaEl = document.querySelector('meta[name="mbg-app-version"]');
@@ -11302,28 +11326,20 @@
         ...payload
       };
 
-      if (!syncConfig.url) return false;
-
-      // Cegah pengiriman ganda bersamaan untuk transaksi (clientTxId) yang sama
-      if (inFlightTxIds.has(clientTxId)) {
-        return false;
-      }
-
-      // Jika browser sedang offline atau sudah ada antrean tertunda untuk cabang target, masukkan ke antrean agar urut & bebas double
+      // SIMPAN DULU: setiap inputan masuk antrean sebelum dikirim, apa pun kondisi sinyal
       if (!fromQueue) {
-        loadOfflineSyncQueue();
-        const targetPending = getAllBranchesPendingQueueItems().filter(q => q.branch === targetBranch);
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          enqueueOfflineSyncItem(targetBranch, enrichedPayload);
-          showToast(`Offline: tersimpan di antrean (${targetPending.length + 1} item)`, false);
-          return false;
-        }
-        if (targetPending.length > 0) {
-          enqueueOfflineSyncItem(targetBranch, enrichedPayload);
-          flushOfflineSyncQueue(false);
+        const saved = enqueueOfflineSyncItem(targetBranch, enrichedPayload);
+        if (saved) {
+          if (navigator.onLine === false) {
+            showToast('Offline: inputan tersimpan di HP, dikirim saat ada sinyal', false);
+          } else {
+            flushOfflineSyncQueue(false);
+          }
           return false;
         }
       }
+
+      if (!syncConfig.url || inFlightTxIds.has(clientTxId)) return false;
 
       inFlightTxIds.add(clientTxId);
       pendingPushCount++;
@@ -11349,19 +11365,17 @@
           return true;
         } else {
           const msg = String(json.message || '');
-          const isPermanentReject = msg.includes('dikunci') || msg.includes('Hanya ANDRI') || msg.includes('Unauthorized');
-          if (!fromQueue && !isPermanentReject) {
-            enqueueOfflineSyncItem(targetBranch, enrichedPayload);
-          }
+          const isPermanentReject = /dikunci|Hanya ANDRI|Unauthorized|Akses ditolak|tidak ditemukan|kosong/.test(msg);
           updateSyncStatusUI('error');
-          if (!fromQueue) showToast(msg || 'Gagal kirim ke Sheet (masuk antrean)', false);
-          return isPermanentReject;
+          if (isPermanentReject && saveRejectedItem(enrichedPayload, msg)) {
+            removePendingQueueItemByTxId(targetBranch, clientTxId);
+            alert('Inputan DITOLAK server: ' + (enrichedPayload.name || enrichedPayload.id || enrichedPayload.action) + '\n' + msg + '\nCatat dan laporkan ke Admin.');
+            return true;
+          }
+          showToast(msg || 'Gagal kirim ke Sheet (tetap di antrean)', false);
+          return false;
         }
       } catch (err) {
-        if (!fromQueue) {
-          enqueueOfflineSyncItem(targetBranch, enrichedPayload);
-          showToast(`Sinyal terputus: masuk antrean sync (${offlineSyncQueue.length})`, false);
-        }
         updateSyncStatusUI('error');
         updateOfflineQueueBadgeUI();
         return false;
@@ -11375,43 +11389,34 @@
     async function flushOfflineSyncQueue(showNotify = false) {
       if (!syncConfig.url || isFlushingOfflineQueue) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-      loadOfflineSyncQueue();
-      if (offlineSyncQueue.length === 0) return;
+      if (getAllBranchesPendingQueueItems().length === 0) return;
 
       isFlushingOfflineQueue = true;
       updateSyncStatusUI('syncing');
       let flushedCount = 0;
+      const tried = new Set();
+      const blockedBranches = new Set();
 
       try {
-        while (offlineSyncQueue.length > 0) {
-          const head = offlineSyncQueue[0];
-          if (!head || !head.payload) {
-            offlineSyncQueue.shift();
-            saveOfflineSyncQueue();
-            continue;
-          }
-          const ok = await pushItemToGoogleSheets(head.payload, true);
-          if (ok) {
-            offlineSyncQueue.shift();
-            saveOfflineSyncQueue();
-            flushedCount++;
-          } else {
-            head.attempts = (head.attempts || 0) + 1;
-            saveOfflineSyncQueue();
-            break;
-          }
+        while (true) {
+          const next = getAllBranchesPendingQueueItems()
+            .find(q => !blockedBranches.has(q.branch) && !tried.has(q.txId));
+          if (!next) break;
+          tried.add(next.txId);
+          const ok = await pushItemToGoogleSheets({ ...next.payload, branch: next.branch, clientTxId: next.txId }, true);
+          if (ok) flushedCount++;
+          else blockedBranches.add(next.branch); // jaga urutan per cabang
         }
       } finally {
         isFlushingOfflineQueue = false;
+        loadOfflineSyncQueue();
         updateOfflineQueueBadgeUI();
       }
 
       if (flushedCount > 0) {
         const timeNow = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         updateSyncStatusUI('synced', 'Sync ' + timeNow);
-        if (showNotify || offlineSyncQueue.length === 0) {
-          showToast(`✅ ${flushedCount} inputan tertunda berhasil disinkronkan ke Google Sheets!`);
-        }
+        if (showNotify) showToast(`✅ ${flushedCount} inputan berhasil dikirim ke Google Sheets`);
       }
     }
 
@@ -12503,7 +12508,7 @@ function formatPeriodEndDate_(rawPeriodOrDate) {
   if (!s) return '';
 
   // Ambil tanggal terakhir jika ada "s/d" (contoh: Periode: 01/01/2026 s/d 06/11/2026 -> 06/11/2026 -> 6 Nov 2026)
-  var sdMatch = s.match(/s\/d\\s*([^\\s,;]+)/i);
+  var sdMatch = s.match(/s\\/d\\s*([^\\s,;]+)/i);
   var target = sdMatch && sdMatch[1] ? sdMatch[1].trim() : s.replace(/^Per\\s*Tgl\\.?\\s*/i, '').trim();
 
   var dmyMatch = target.match(/^(\\d{1,2})[\\/\\-](\\d{1,2})[\\/\\-](\\d{2,4})$/);
@@ -12831,6 +12836,15 @@ function doPost(e) {
     var sheet = sheets.soSheet;
     var logSheet = sheets.logSheet;
 
+    // ANTI DOBEL: transaksi yang sudah tercatat di Log tidak diproses lagi
+    if (data.action === 'update_item' && data.clientTxId && logSheet.getLastRow() > 1) {
+      var found = logSheet.getRange(2, 14, logSheet.getLastRow() - 1, 1)
+        .createTextFinder(String(data.clientTxId)).matchEntireCell(true).findNext();
+      if (found) {
+        return jsonOut_({ status: 'ok', duplicate: true, branch: branch });
+      }
+    }
+
     if (data.action === 'presence_heartbeat') {
       var list = [];
       try {
@@ -12952,6 +12966,14 @@ function doPost(e) {
     if (data.action === 'add_item') {
       var nextR = Math.max(sheet.getLastRow() + 1, DATA_START_ROW);
       var newId = Number(data.id) || (nextR - (DATA_START_ROW - 1));
+      if (nextR > DATA_START_ROW) {
+        var oldRows = sheet.getRange(DATA_START_ROW, 1, nextR - DATA_START_ROW, 4).getValues();
+        for (var d = 0; d < oldRows.length; d++) {
+          if (Number(oldRows[d][0]) === newId && String(oldRows[d][3]) === String(data.name || '')) {
+            return jsonOut_({ status: 'ok', duplicate: true, branch: branch, id: newId });
+          }
+        }
+      }
       var qVal = Number(data.countQty) || 0;
       var cmtParts = [];
       if (data.loc) cmtParts.push('Rak: ' + String(data.loc).trim());
@@ -14865,6 +14887,11 @@ function doPost(e) {
         showToast('Sinyal kembali terhubung, menyinkronkan antrean...');
         flushOfflineSyncQueue(true).then(() => syncFromGoogleSheets(false));
       });
+      setInterval(() => flushOfflineSyncQueue(false), 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') flushOfflineSyncQueue(false);
+      });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
       window.addEventListener('offline', () => {
         updateOfflineQueueBadgeUI();
         showToast('Mode Offline aktif: inputan tetap tersimpan aman di perangkat', false);
@@ -15012,20 +15039,12 @@ function doPost(e) {
       }
 
       async function performHardReloadToLatest(clearAllAppCache = false) {
+        if (navigator.onLine === false) {
+          alert('Tidak ada sinyal. Muat ulang ditunda agar aplikasi tetap bisa dipakai.');
+          return;
+        }
         try {
           if (typeof saveToStorage === 'function') saveToStorage();
-        } catch (e) {}
-        try {
-          if ('serviceWorker' in navigator) {
-            const regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(r => r.unregister()));
-          }
-        } catch (e) {}
-        try {
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          }
         } catch (e) {}
         try {
           sessionStorage.clear();
@@ -15036,7 +15055,7 @@ function doPost(e) {
               typeof USER_LOG_KEY !== 'undefined' ? USER_LOG_KEY : 'ika_so_user_logs_v2611001'
             ]);
             Object.keys(localStorage).forEach(k => {
-              if (!keepKeys.has(k)) localStorage.removeItem(k);
+              if (!keepKeys.has(k) && !/offline_queue|rejected_queue|user_logs/.test(k)) localStorage.removeItem(k);
             });
           }
         } catch (e) {}
