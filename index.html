@@ -3648,6 +3648,18 @@
       return set;
     }
 
+    function getPendingOfflineItemKeys() {
+      loadOfflineSyncQueue();
+      const keys = new Set();
+      offlineSyncQueue.forEach(q => {
+        if (!q) return;
+        if (q.itemId) keys.add('ID:' + Number(q.itemId));
+        const pName = q.payload && q.payload.name ? String(q.payload.name).replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() : '';
+        if (pName) keys.add('NAME:' + pName);
+      });
+      return keys;
+    }
+
     function getAllBranchesPendingQueueItems() {
       const result = [];
       const seenKeys = new Set();
@@ -8204,7 +8216,14 @@
     }
 
     function saveModalCount() {
-      const item = allItems.find(it => it.id === activeEditingId);
+      const normActiveName = String(activeEditingName || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
+      const item = (normActiveName
+        ? allItems.find(it => Number(it.id) === Number(activeEditingId) && String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === normActiveName)
+        : null)
+        || allItems.find(it => Number(it.id) === Number(activeEditingId))
+        || (normActiveName
+          ? allItems.find(it => String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === normActiveName)
+          : null);
       if (!item) return;
       if (isEditBlockedByLock(item)) {
         showToast(getItemLockMessage(item), false);
@@ -11040,16 +11059,27 @@
           }
           // Selaraskan daftar barang penuh dengan Google Sheets (mendukung Full Replace periode baru tanpa menyisakan barang lama)
           const prevMap = {};
-          allItems.forEach(it => { prevMap[it.id] = it; });
+          const prevByNameMap = {};
+          allItems.forEach(it => {
+            prevMap[it.id] = it;
+            const nKey = String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
+            if (nKey && !prevByNameMap[nKey]) prevByNameMap[nKey] = it;
+          });
           const pendingOfflineIds = getPendingOfflineItemIds();
+          const pendingOfflineKeys = getPendingOfflineItemKeys();
 
           allItems = json.items.map(srv => {
-            const prev = prevMap[srv.id] || {};
-            const sameName = prev.name && String(prev.name).trim().toUpperCase() === String(srv.name || '').trim().toUpperCase();
+            const srvNameNorm = String(srv.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
+            const prev = prevMap[srv.id] || (srvNameNorm ? prevByNameMap[srvNameNorm] : null) || {};
+            const sameName = prev.name && String(prev.name).replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === srvNameNorm;
+            const isPendingItem = pendingOfflineIds.has(Number(srv.id))
+              || pendingOfflineKeys.has('ID:' + Number(srv.id))
+              || (srvNameNorm && pendingOfflineKeys.has('NAME:' + srvNameNorm));
             // Jika item ini masih memiliki antrean offline yang belum terkirim ke server, pertahankan hasil input lokalnya!
-            if (sameName && pendingOfflineIds.has(Number(srv.id))) {
+            if (isPendingItem && (sameName || !prev.name)) {
               return {
                 ...prev,
+                id: Number(srv.id),
                 sysQty: (srv.sysQty !== undefined && srv.sysQty !== null && !isNaN(Number(srv.sysQty))) ? Number(srv.sysQty) : Number(prev.sysQty || 0)
               };
             }
@@ -14795,6 +14825,9 @@ function doPost(e) {
           if (unitFromForm === 'CTG' && !pSize) pSize = 24;
           else if (unitFromForm === 'SP' && !pSize) pSize = 12;
         }
+        const currentUserKey = (syncConfig.checker || 'UMUM').trim().toUpperCase() || 'UMUM';
+        const txId = generateUniqueClientTxId();
+        const txTs = Date.now();
         const newItem = {
           id: newId,
           cat: cat,
@@ -14809,11 +14842,27 @@ function doPost(e) {
           loc: loc,
           batch: batchNew,
           ket: ket,
+          checker: currentUserKey,
+          userCounts: { [currentUserKey]: qty },
+          updatedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
           isCustom: true
         };
 
         allItems.unshift(newItem);
         saveToStorage();
+        recordUserLog(currentUserKey, {
+          clientTxId: txId,
+          timestamp: txTs,
+          id: newItem.id,
+          name: newItem.name,
+          mode: 'replace',
+          inputQty: qty,
+          finalUserQty: qty,
+          totalQty: qty,
+          loc: newItem.loc,
+          batch: newItem.batch || '',
+          ket: newItem.ket || ''
+        });
         const normNewKey = name.replace(/\s+/g, ' ').toUpperCase();
         if (!productDatabase.some(x => String(x.name || '').trim().replace(/\s+/g, ' ').toUpperCase() === normNewKey)) {
           productDatabase.push({ name: name.replace(/\s+/g, ' '), unit: pUnit || 'PCS' });
@@ -14835,13 +14884,17 @@ function doPost(e) {
         showToast('Barang temuan berhasil ditambahkan!');
         pushItemToGoogleSheets({
           action: 'add_item',
+          clientTxId: txId,
+          clientTimestamp: txTs,
           id: newItem.id,
           cat: newItem.cat,
           name: newItem.name,
           countQty: newItem.countQty,
           loc: newItem.loc,
+          batch: newItem.batch || '',
           ket: newItem.ket,
-          checker: syncConfig.checker || 'HP Petugas'
+          checker: currentUserKey,
+          division: syncConfig.division || ''
         });
       });
 
