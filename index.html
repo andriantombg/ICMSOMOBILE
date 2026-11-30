@@ -14885,7 +14885,6 @@ function doPost(e) {
     });
 
   </script>
-<
   <script>
     (function() {
       async function shareCurrentHtmlFile() {
@@ -14957,161 +14956,214 @@ function doPost(e) {
 
   <script>
     (function() {
-      // Auto-detect new hosted HTML version (GitHub Pages / Cloudflare / Netlify / Web Server)
-      const CURRENT_BUILD = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? String(DEFAULT_APP_BUILD_NUMBER).trim() : '003';
+      // Pemeriksaan versi yang aman: membaca versi lokal dari META yang sama
+      // dengan versi server, tanpa memaksa refresh atau meminta update berulang.
+      const UPDATE_DISMISS_KEY = 'icm_so_update_dismissed_version_v1';
+      const UPDATE_CHECK_INTERVAL = 10 * 60 * 1000;
       let detectedRemoteVersion = '';
-      let updateDismissedAt = 0;
+      let updateCheckInProgress = false;
+      let lastUpdateCheckAt = 0;
 
       function isHttpHosted() {
         return /^https?:$/i.test(window.location.protocol || '');
       }
 
+      function readLocalAppVersion() {
+        const meta = document.querySelector('meta[name="mbg-app-version"]');
+        const version = meta ? String(meta.getAttribute('content') || '').trim() : '';
+        if (version) return version;
+
+        // Fallback kompatibilitas jika META versi tidak tersedia.
+        const build = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined')
+          ? String(DEFAULT_APP_BUILD_NUMBER).trim()
+          : '003';
+        return `26.11.${build}`;
+      }
+
+      function normalizeVersion(version) {
+        const match = String(version || '').trim().match(/^v?(\d+)\.(\d+)\.(\d+)$/i);
+        if (!match) return null;
+        return match.slice(1).map(part => Number(part));
+      }
+
+      function compareVersions(a, b) {
+        const left = normalizeVersion(a);
+        const right = normalizeVersion(b);
+        if (!left || !right) return null;
+        for (let i = 0; i < 3; i++) {
+          if (left[i] > right[i]) return 1;
+          if (left[i] < right[i]) return -1;
+        }
+        return 0;
+      }
+
       async function performHardReloadToLatest(clearAllAppCache = false) {
+        // Simpan transaksi lebih dahulu. Cache aplikasi tidak boleh menghapus
+        // localStorage/sessionStorage karena di dalamnya terdapat data SO.
         try {
           if (typeof saveToStorage === 'function') saveToStorage();
-        } catch (e) {}
-        try {
-          if ('serviceWorker' in navigator) {
-            const regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(r => r.unregister()));
-          }
-        } catch (e) {}
-        try {
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          }
-        } catch (e) {}
-        try {
-          sessionStorage.clear();
-          if (clearAllAppCache) {
-            // Hapus key cache lama versi sebelumnya tanpa menghapus antrean offline yang belum terkirim
-            const keepKeys = new Set([
-              typeof OFFLINE_QUEUE_KEY !== 'undefined' ? OFFLINE_QUEUE_KEY : 'ika_so_offline_queue_v2611001',
-              typeof USER_LOG_KEY !== 'undefined' ? USER_LOG_KEY : 'ika_so_user_logs_v2611001'
-            ]);
-            Object.keys(localStorage).forEach(k => {
-              if (!keepKeys.has(k)) localStorage.removeItem(k);
-            });
-          }
-        } catch (e) {}
+          if (typeof saveUserLogs === 'function') saveUserLogs();
+          if (typeof saveSyncConfig === 'function') saveSyncConfig();
+        } catch (e) {
+          console.warn('Penyimpanan sebelum reload:', e);
+        }
 
-        // Ambil langsung HTML terbaru dari server (bypass disk cache) lalu timpa halaman aktif
+        // Pembersihan cache hanya dilakukan jika pengguna menekan Clear Cache.
+        // Data transaksi, user, konfigurasi, dan antrean offline tetap dipertahankan.
+        if (clearAllAppCache) {
+          try {
+            if ('serviceWorker' in navigator) {
+              const registrations = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(registrations.map(reg => reg.unregister()));
+            }
+          } catch (e) {
+            console.warn('Pembersihan Service Worker:', e);
+          }
+          try {
+            if ('caches' in window) {
+              const cacheNames = await caches.keys();
+              await Promise.all(cacheNames.map(name => caches.delete(name)));
+            }
+          } catch (e) {
+            console.warn('Pembersihan Cache Storage:', e);
+          }
+        }
+
+        const baseUrl = window.location.href.split('#')[0].split('?')[0];
+        const version = detectedRemoteVersion || readLocalAppVersion();
+        const freshUrl = `${baseUrl}?_icm_refresh=${Date.now()}&v=${encodeURIComponent(version)}`;
+
+        // Ambil HTML terbaru dengan cache bypass, lalu ganti dokumen aktif.
         try {
-          const rawPath = window.location.pathname || 'index.html';
-          const targetPath = rawPath.endsWith('/') ? (rawPath + 'index.html') : rawPath;
-          const freshUrl = `${targetPath}?_nocache=${Date.now()}&v=${encodeURIComponent(detectedRemoteVersion || '26.11.003')}`;
-          const res = await fetch(freshUrl, {
+          const response = await fetch(freshUrl, {
             method: 'GET',
             cache: 'no-store',
-            headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+            headers: {
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
+              'Pragma': 'no-cache'
+            }
           });
-          if (res.ok) {
-            const freshHtml = await res.text();
-            if (freshHtml && freshHtml.includes('<!DOCTYPE html>')) {
-              try {
-                window.history.replaceState(null, '', `${targetPath}?v=${encodeURIComponent(detectedRemoteVersion || Date.now())}`);
-              } catch (_) {}
+          if (response.ok) {
+            const freshHtml = await response.text();
+            if (/<!doctype\s+html/i.test(freshHtml)) {
+              window.history.replaceState(null, '', freshUrl);
               document.open();
               document.write(freshHtml);
               document.close();
               return;
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          console.warn('Fetch HTML terbaru gagal, gunakan navigasi biasa:', e);
+        }
 
-        const baseUrl = window.location.href.split('#')[0].split('?')[0];
-        window.location.replace(`${baseUrl}?v=${encodeURIComponent(detectedRemoteVersion || Date.now())}`);
+        window.location.replace(freshUrl);
       }
+
       window.clearAppCacheAndReload = () => performHardReloadToLatest(true);
 
-      function showHostingUpdateNotification(newVerText, autoCountdown = false) {
-        detectedRemoteVersion = newVerText;
+      function showHostingUpdateNotification(newVersion) {
+        detectedRemoteVersion = newVersion;
         const banner = document.getElementById('hostingUpdateBanner');
         const badge = document.getElementById('hostingNewVersionBadge');
         const desc = document.getElementById('hostingUpdateDesc');
         if (!banner) return;
-        if (badge) badge.textContent = `v${newVerText}`;
 
-        // Jika belum login atau tidak sedang membuka modal input, bisa auto-refresh dalam 6 detik dengan notifikasi jelas
-        const countModalOpen = document.getElementById('countModal') && !document.getElementById('countModal').classList.contains('hidden');
-        const addModalOpen = document.getElementById('addItemModal') && !document.getElementById('addItemModal').classList.contains('hidden');
-        const isBusyTyping = countModalOpen || addModalOpen || (typeof isFlushingOfflineQueue !== 'undefined' && isFlushingOfflineQueue);
-
-        banner.classList.remove('hidden');
-
-        if (autoCountdown && !isBusyTyping) {
-          let sec = 6;
-          if (desc) {
-            desc.innerHTML = `Versi baru <b>v${newVerText}</b> terdeteksi di hosting! Halaman akan otomatis refresh dalam <b><span id="hostingAutoRefreshSec">${sec}</span> detik</b> (data lokal tersimpan aman)...`;
-          }
-          const timer = setInterval(() => {
-            if (banner.classList.contains('hidden')) {
-              clearInterval(timer);
-              return;
-            }
-            sec -= 1;
-            const secEl = document.getElementById('hostingAutoRefreshSec');
-            if (secEl) secEl.textContent = String(Math.max(0, sec));
-            if (sec <= 0) {
-              clearInterval(timer);
-              performHardReloadToLatest();
-            }
-          }, 1000);
-        } else if (desc) {
-          desc.innerHTML = `Versi baru <b>v${newVerText}</b> tersedia di server hosting (saat ini <b>v26.11.${CURRENT_BUILD}</b>). Klik <b>Muat Ulang Sekarang</b> setelah selesai input.`;
+        if (badge) badge.textContent = `v${newVersion}`;
+        if (desc) {
+          desc.textContent = `Versi server v${newVersion} tersedia. Versi saat ini v${readLocalAppVersion()}. Pembaruan hanya dilakukan saat Anda menekan tombol Muat Ulang.`;
         }
+        banner.classList.remove('hidden');
       }
 
       async function checkHostedVersionUpdate(manualCheck = false) {
-        if (!isHttpHosted() || !navigator.onLine) return;
-        if (!manualCheck && detectedRemoteVersion && (Date.now() - updateDismissedAt < 120000)) return;
+        if (!isHttpHosted() || !navigator.onLine || updateCheckInProgress) return;
+        if (!manualCheck && Date.now() - lastUpdateCheckAt < UPDATE_CHECK_INTERVAL) return;
+
+        updateCheckInProgress = true;
+        lastUpdateCheckAt = Date.now();
+
         try {
-          const rawPath = window.location.pathname || 'index.html';
-          const checkUrl = `${rawPath.endsWith('/') ? rawPath + 'index.html' : rawPath}?_ver_chk=${Date.now()}`;
-          const res = await fetch(checkUrl, {
+          const path = window.location.pathname || '/';
+          const targetPath = path.endsWith('/') ? `${path}index.html` : path;
+          const checkUrl = `${targetPath}?_icm_version_check=${Date.now()}`;
+          const response = await fetch(checkUrl, {
             method: 'GET',
             cache: 'no-store',
-            headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+            headers: {
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
+              'Pragma': 'no-cache'
+            }
           });
-          if (!res.ok) return;
-          const htmlText = await res.text();
-          const metaMatch = htmlText.match(/<meta\s+name=["']mbg-app-version["']\s+content=["']([^"']+)["']/i);
-          const constMatch = htmlText.match(/const\s+DEFAULT_APP_BUILD_NUMBER\s*=\s*['"](\d+)['"]/);
-          const rawRemoteVer = metaMatch ? metaMatch[1].trim() : (constMatch ? `26.11.${constMatch[1]}` : '');
-          const normalizeVerKey = (vStr) => {
-            const m = String(vStr || '').trim().match(/^(\d+)\.(\d+)\.(\d+)$/);
-            if (!m) return String(vStr || '').trim();
-            return `${parseInt(m[1], 10)}.${parseInt(m[2], 10)}.${parseInt(m[3], 10)}`;
-          };
-          const localVer = `26.11.${CURRENT_BUILD}`;
-          const remoteVer = rawRemoteVer;
-          if (remoteVer && normalizeVerKey(remoteVer) !== normalizeVerKey(localVer)) {
-            showHostingUpdateNotification(remoteVer, true);
-          } else if (manualCheck && typeof showToast === 'function') {
-            showToast(`Aplikasi sudah versi terbaru (v${localVer})`);
+          if (!response.ok) return;
+
+          const htmlText = await response.text();
+          const metaMatch = htmlText.match(/<meta\b(?=[^>]*\bname=["']mbg-app-version["'])(?=[^>]*\bcontent=["']([^"']+)["'])[^>]*>/i);
+          const remoteVersion = metaMatch ? String(metaMatch[1] || '').trim() : '';
+          const localVersion = readLocalAppVersion();
+
+          // Jangan munculkan popup jika server tidak menyediakan versi valid.
+          const comparison = compareVersions(remoteVersion, localVersion);
+          if (!remoteVersion || comparison === null) {
+            if (manualCheck && typeof showToast === 'function') {
+              showToast('Versi server tidak dapat diverifikasi. Aplikasi tetap dapat digunakan.', false);
+            }
+            return;
           }
-        } catch (e) {}
+
+          if (comparison > 0) {
+            const dismissedVersion = (() => {
+              try { return localStorage.getItem(UPDATE_DISMISS_KEY) || ''; }
+              catch (e) { return ''; }
+            })();
+
+            if (dismissedVersion !== remoteVersion) {
+              showHostingUpdateNotification(remoteVersion);
+            } else if (manualCheck && typeof showToast === 'function') {
+              showToast(`Pembaruan v${remoteVersion} tersedia; notifikasi sebelumnya ditunda.`);
+            }
+          } else {
+            detectedRemoteVersion = '';
+            document.getElementById('hostingUpdateBanner')?.classList.add('hidden');
+            if (manualCheck && typeof showToast === 'function') {
+              showToast(`Aplikasi sudah versi terbaru (v${localVersion}).`);
+            }
+          }
+        } catch (e) {
+          // Pemeriksaan versi bersifat opsional; kegagalan jaringan tidak boleh
+          // menghalangi login maupun penggunaan aplikasi.
+          console.warn('Pemeriksaan versi hosting dilewati:', e);
+        } finally {
+          updateCheckInProgress = false;
+        }
       }
 
-      document.getElementById('btnApplyHostingUpdateNow')?.addEventListener('click', () => performHardReloadToLatest(false));
+      document.getElementById('btnApplyHostingUpdateNow')?.addEventListener('click', () => {
+        performHardReloadToLatest(false);
+      });
+
       document.getElementById('btnDismissHostingUpdate')?.addEventListener('click', () => {
-        updateDismissedAt = Date.now();
-        document.getElementById('hostingUpdateBanner')?.classList.add('hidden');
+        const banner = document.getElementById('hostingUpdateBanner');
+        if (detectedRemoteVersion) {
+          try { localStorage.setItem(UPDATE_DISMISS_KEY, detectedRemoteVersion); } catch (e) {}
+        }
+        banner?.classList.add('hidden');
       });
 
       if (isHttpHosted()) {
-        // Cek pembaruan hosting 5 detik setelah halaman dimuat, lalu berkala setiap 45 detik & saat tab kembali aktif
-        setTimeout(() => checkHostedVersionUpdate(false), 5000);
-        setInterval(() => checkHostedVersionUpdate(false), 45000);
+        // Cek sekali setelah halaman siap, lalu maksimal setiap 10 menit.
+        // Tidak ada hitung mundur atau reload otomatis saat pengguna sedang bekerja.
+        setTimeout(() => checkHostedVersionUpdate(false), 8000);
+        setInterval(() => checkHostedVersionUpdate(false), UPDATE_CHECK_INTERVAL);
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') {
+          if (document.visibilityState === 'visible' &&
+              Date.now() - lastUpdateCheckAt >= UPDATE_CHECK_INTERVAL) {
             checkHostedVersionUpdate(false);
           }
         });
       }
     })();
-  
+
     try { updateArchiveSavePermissionUI(); } catch (e) {}
 </script>
 
