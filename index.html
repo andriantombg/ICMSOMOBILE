@@ -3648,18 +3648,6 @@
       return set;
     }
 
-    function getPendingOfflineItemKeys() {
-      loadOfflineSyncQueue();
-      const keys = new Set();
-      offlineSyncQueue.forEach(q => {
-        if (!q) return;
-        if (q.itemId) keys.add('ID:' + Number(q.itemId));
-        const pName = q.payload && q.payload.name ? String(q.payload.name).replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() : '';
-        if (pName) keys.add('NAME:' + pName);
-      });
-      return keys;
-    }
-
     function getAllBranchesPendingQueueItems() {
       const result = [];
       const seenKeys = new Set();
@@ -8216,13 +8204,13 @@
     }
 
     function saveModalCount() {
-      const normActiveName = String(activeEditingName || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
-      const item = (normActiveName
-        ? allItems.find(it => Number(it.id) === Number(activeEditingId) && String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === normActiveName)
+      const activeNorm = String(activeEditingName || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
+      const item = (activeNorm
+        ? allItems.find(it => Number(it.id) === Number(activeEditingId) && String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === activeNorm)
         : null)
         || allItems.find(it => Number(it.id) === Number(activeEditingId))
-        || (normActiveName
-          ? allItems.find(it => String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === normActiveName)
+        || (activeNorm
+          ? allItems.find(it => String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === activeNorm)
           : null);
       if (!item) return;
       if (isEditBlockedByLock(item)) {
@@ -11058,28 +11046,24 @@
             return;
           }
           // Selaraskan daftar barang penuh dengan Google Sheets (mendukung Full Replace periode baru tanpa menyisakan barang lama)
+          const normNameKey = (s) => String(s || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
           const prevMap = {};
           const prevByNameMap = {};
           allItems.forEach(it => {
             prevMap[it.id] = it;
-            const nKey = String(it.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
-            if (nKey && !prevByNameMap[nKey]) prevByNameMap[nKey] = it;
+            const nk = normNameKey(it.name);
+            if (nk && !prevByNameMap[nk]) prevByNameMap[nk] = it;
           });
           const pendingOfflineIds = getPendingOfflineItemIds();
-          const pendingOfflineKeys = getPendingOfflineItemKeys();
 
           allItems = json.items.map(srv => {
-            const srvNameNorm = String(srv.name || '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase();
-            const prev = prevMap[srv.id] || (srvNameNorm ? prevByNameMap[srvNameNorm] : null) || {};
-            const sameName = prev.name && String(prev.name).replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() === srvNameNorm;
-            const isPendingItem = pendingOfflineIds.has(Number(srv.id))
-              || pendingOfflineKeys.has('ID:' + Number(srv.id))
-              || (srvNameNorm && pendingOfflineKeys.has('NAME:' + srvNameNorm));
+            const srvNorm = normNameKey(srv.name);
+            const prev = prevMap[srv.id] || (srvNorm ? prevByNameMap[srvNorm] : null) || {};
+            const sameName = Boolean(prev.name && srvNorm && normNameKey(prev.name) === srvNorm);
             // Jika item ini masih memiliki antrean offline yang belum terkirim ke server, pertahankan hasil input lokalnya!
-            if (isPendingItem && (sameName || !prev.name)) {
+            if (sameName && pendingOfflineIds.has(Number(srv.id))) {
               return {
                 ...prev,
-                id: Number(srv.id),
                 sysQty: (srv.sysQty !== undefined && srv.sysQty !== null && !isNaN(Number(srv.sysQty))) ? Number(srv.sysQty) : Number(prev.sysQty || 0)
               };
             }
@@ -13783,7 +13767,7 @@ function doPost(e) {
               const rawUnit = colUnit >= 0 ? String(row[colUnit] ?? '').replace(/[\s\u00A0]+/g, ' ').trim().toUpperCase() : '';
               const upperName = rawName.toUpperCase();
 
-              if (!rawName || upperName === 'TOTAL' || upperName.startsWith('GRAND TOTAL') || upperName.startsWith('SUB TOTAL')) continue;
+              if (!rawName || upperName === 'TOTAL' || upperName === 'NAMA BARANG' || upperName === 'KODE ITEM' || upperName.startsWith('GRAND TOTAL') || upperName.startsWith('SUB TOTAL')) continue;
               if (!rawNo && !rawCode) continue;
 
               const normWhCode = normalizeBranchCode(rawWh || headerWarehouseHint || activeBranchKey) || activeBranchKey;
@@ -14825,9 +14809,6 @@ function doPost(e) {
           if (unitFromForm === 'CTG' && !pSize) pSize = 24;
           else if (unitFromForm === 'SP' && !pSize) pSize = 12;
         }
-        const currentUserKey = (syncConfig.checker || 'UMUM').trim().toUpperCase() || 'UMUM';
-        const txId = generateUniqueClientTxId();
-        const txTs = Date.now();
         const newItem = {
           id: newId,
           cat: cat,
@@ -14842,27 +14823,11 @@ function doPost(e) {
           loc: loc,
           batch: batchNew,
           ket: ket,
-          checker: currentUserKey,
-          userCounts: { [currentUserKey]: qty },
-          updatedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
           isCustom: true
         };
 
         allItems.unshift(newItem);
         saveToStorage();
-        recordUserLog(currentUserKey, {
-          clientTxId: txId,
-          timestamp: txTs,
-          id: newItem.id,
-          name: newItem.name,
-          mode: 'replace',
-          inputQty: qty,
-          finalUserQty: qty,
-          totalQty: qty,
-          loc: newItem.loc,
-          batch: newItem.batch || '',
-          ket: newItem.ket || ''
-        });
         const normNewKey = name.replace(/\s+/g, ' ').toUpperCase();
         if (!productDatabase.some(x => String(x.name || '').trim().replace(/\s+/g, ' ').toUpperCase() === normNewKey)) {
           productDatabase.push({ name: name.replace(/\s+/g, ' '), unit: pUnit || 'PCS' });
@@ -14884,17 +14849,13 @@ function doPost(e) {
         showToast('Barang temuan berhasil ditambahkan!');
         pushItemToGoogleSheets({
           action: 'add_item',
-          clientTxId: txId,
-          clientTimestamp: txTs,
           id: newItem.id,
           cat: newItem.cat,
           name: newItem.name,
           countQty: newItem.countQty,
           loc: newItem.loc,
-          batch: newItem.batch || '',
           ket: newItem.ket,
-          checker: currentUserKey,
-          division: syncConfig.division || ''
+          checker: syncConfig.checker || 'HP Petugas'
         });
       });
 
