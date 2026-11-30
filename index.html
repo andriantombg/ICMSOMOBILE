@@ -1509,7 +1509,7 @@
             <span id="modalItemCat" class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-900/40 text-[10px] font-semibold text-brand-600 dark:text-blue-300">ROOFTOP</span>
             <select id="modalItemCatSelect" class="hidden px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-700 text-[10px] font-extrabold text-indigo-800 dark:text-indigo-200 cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500" title="Ubah Kategori Barang (ANDRI & ESTI)"></select>
           </div>
-          <h3 id="modalItemName" class="font-bold text-sm text-slate-900 dark:text-white truncate mt-0.5">Nama Barang</h3>
+          <h3 id="modalItemName" class="font-bold text-sm text-slate-900 dark:text-white break-words leading-snug mt-0.5">Nama Barang</h3>
         </div>
         <button id="btnCloseCountModal" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-100/90 dark:bg-rose-900/50 hover:bg-rose-200 dark:hover:bg-rose-800/70 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-white border border-rose-300/90 dark:border-rose-700/70 shadow-2xs transition flex items-center gap-1 text-[11px] font-extrabold shrink-0 active:scale-95" title="Tutup / Keluar">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2808,17 +2808,26 @@
       }).join('');
 
       dropdown.querySelectorAll('.add-auto-opt').forEach(btn => {
-        btn.addEventListener('click', () => {
+        const pickOption = (ev) => {
+          if (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
           const idx = Number(btn.getAttribute('data-db-idx'));
           const dbItem = productDatabase[idx];
           if (!dbItem) return;
-          document.getElementById('newPropName').value = dbItem.name;
-          document.getElementById('newPropUnit').value = dbItem.unit || 'PCS';
-          document.getElementById('newPropCat').value = detectCategoryFromProductDb(dbItem.name, dbItem.unit);
+          const nameEl = document.getElementById('newPropName');
+          const unitEl = document.getElementById('newPropUnit');
+          const catEl = document.getElementById('newPropCat');
+          if (nameEl) nameEl.value = dbItem.name;
+          if (unitEl) unitEl.value = dbItem.unit || 'PCS';
+          if (catEl) catEl.value = detectCategoryFromProductDb(dbItem.name, dbItem.unit);
           dropdown.classList.add('hidden');
           const qtyInp = document.getElementById('newPropQty');
           if (qtyInp) qtyInp.focus();
-        });
+        };
+        btn.addEventListener('pointerdown', pickOption);
+        btn.addEventListener('click', pickOption);
       });
 
       dropdown.classList.remove('hidden');
@@ -7675,6 +7684,8 @@
 
         const card = document.createElement('div');
         card.className = `bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm border ${cardBorderClass} transition-all`;
+        card.setAttribute('data-item-id', String(item.id));
+        card.setAttribute('data-item-name', String(item.name || ''));
         
         let locContent = '';
         if (item.batch) {
@@ -7799,12 +7810,17 @@
         container.appendChild(card);
       });
 
-      document.querySelectorAll('.btn-count-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const id = parseInt(e.currentTarget.getAttribute('data-id'), 10);
-          openCountModal(id);
+      if (!container.dataset.delegatedCountBound) {
+        container.dataset.delegatedCountBound = '1';
+        container.addEventListener('click', (e) => {
+          const btn = e.target.closest('.btn-count-item');
+          if (!btn || btn.disabled) return;
+          const cardEl = btn.closest('[data-item-id]');
+          const id = parseInt(btn.getAttribute('data-id') || (cardEl ? cardEl.getAttribute('data-item-id') : '0'), 10);
+          const expectedName = cardEl ? (cardEl.getAttribute('data-item-name') || '') : '';
+          openCountModal(id, expectedName);
         });
-      });
+      }
 
       document.querySelectorAll('.btn-quick-match').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -7863,16 +7879,27 @@
       if (unitMeterEl) unitMeterEl.textContent = pSize > 1 ? `1 Dus = ${pSize} ${item.packUnit || 'CTG'}` : 'Satuan Pcs';
     }
 
+    let activeEditingName = '';
+
     // Modal Count Handling
-    function openCountModal(id) {
-      const item = allItems.find(it => it.id === id);
+    function openCountModal(id, expectedName = '') {
+      const normExpected = String(expectedName || '').trim().toUpperCase();
+      let item = null;
+      if (normExpected) {
+        item = allItems.find(it => Number(it.id) === Number(id) && String(it.name || '').trim().toUpperCase() === normExpected)
+            || allItems.find(it => String(it.name || '').trim().toUpperCase() === normExpected);
+      }
+      if (!item) {
+        item = allItems.find(it => Number(it.id) === Number(id));
+      }
       if (!item) return;
       if (isEditBlockedByLock(item)) {
         showToast(getItemLockMessage(item), false);
         return;
       }
 
-      activeEditingId = id;
+      activeEditingId = Number(item.id);
+      activeEditingName = String(item.name || '').trim().toUpperCase();
       if (canManageItemCategories()) {
         syncAllCategoryDropdownOptions();
       } else {
@@ -11209,8 +11236,12 @@
 
           // Jika jendela Tambah/Edit SO sedang terbuka, segarkan nama barang, kategori & History Hitungan Peruser
           if (activeEditingId !== null && !document.getElementById('countModal').classList.contains('hidden')) {
-            const activeItem = allItems.find(it => it.id === activeEditingId);
+            const activeItem = (activeEditingName
+              ? allItems.find(it => Number(it.id) === Number(activeEditingId) && String(it.name || '').trim().toUpperCase() === activeEditingName)
+              : null) || allItems.find(it => Number(it.id) === Number(activeEditingId));
             if (activeItem) {
+              activeEditingId = Number(activeItem.id);
+              activeEditingName = String(activeItem.name || '').trim().toUpperCase();
               if (typeof refreshCountModalItemHeader === 'function') refreshCountModalItemHeader(activeItem);
               renderCountModalSummaryAndHistory(activeItem, false);
               updateModalLiveCalculation();
@@ -13933,6 +13964,8 @@ function doPost(e) {
       });
 
       document.getElementById('btnCloseCountModal').addEventListener('click', () => {
+        activeEditingId = null;
+        activeEditingName = '';
         document.getElementById('countModal').classList.add('hidden');
       });
 
