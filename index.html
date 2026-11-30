@@ -80,23 +80,16 @@
     }
   </style>
 
-  <style id="ios-safari-enhancements">
-    /* iPhone / iOS Safari Viewport & Safe-Area Enhancements */
-    :root {
-      --ios-vh: 1dvh;
-    }
+  <style id="icm-ios-stability-fix">
     html, body {
       min-height: 100vh;
       min-height: 100dvh;
-      overscroll-behavior-y: none;
-      -webkit-overflow-scrolling: touch;
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
     header.sticky {
       padding-top: env(safe-area-inset-top);
     }
-    /* Prevent iOS Safari automatic zoom on input/select/textarea focus (< 16px triggers zoom in iOS) */
     @media screen and (max-width: 768px) {
       input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
       select,
@@ -104,7 +97,6 @@
         font-size: 16px !important;
       }
     }
-    /* Smooth scrolling and overscroll containment on scrollable panels & modal bodies */
     .overflow-y-auto,
     .overflow-x-auto,
     [id$="Container"],
@@ -112,35 +104,6 @@
     .modal-sheet > div:nth-child(2) {
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-    }
-    /* Normalize iOS button & select rendering */
-    button,
-    select,
-    [role="button"] {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-    select {
-      -webkit-appearance: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.55rem center;
-      background-size: 0.85rem;
-      padding-right: 1.75rem !important;
-    }
-    .dark select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    }
-    /* Ensure fixed full-screen modals respect iOS safe areas & dynamic height */
-    div.fixed.inset-0 {
-      height: 100vh;
-      height: 100dvh;
-      padding-top: max(0px, env(safe-area-inset-top));
-    }
-    .modal-sheet {
-      max-height: 86vh;
-      max-height: 86dvh;
     }
     #toastNotification {
       bottom: calc(1.25rem + env(safe-area-inset-bottom));
@@ -7038,7 +7001,7 @@
       XLSX.utils.book_append_sheet(wb, ws2, 'Kroscek Per Rak');
 
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-      const fileName = `IKA_History_Peruser_Rak_${selectedUser}_${today}.xlsx`;
+      const fileName = `ICM_History_Peruser_Rak_${selectedUser}_${today}.xlsx`;
       applyProfessionalExcelDesign(wb);
       XLSX.writeFile(wb, fileName);
       showToast(`File Excel ${fileName} berhasil diunduh!`);
@@ -8920,7 +8883,7 @@
 
       const baRows = [
         ['[ICM]', 'PT INDOCHEM CIPTA MANDIRI', '', '', '', ''],
-        ['INDO KARYA ANUGERAH', 'DIVISI ACCOUNTING, INTERNAL AUDIT & LOGISTIK', '', '', '', ''],
+        ['PT INDOCHEM CIPTA MANDIRI', 'DIVISI ACCOUNTING, INTERNAL AUDIT & LOGISTIK', '', '', '', ''],
         ['BERITA ACARA STOCK OPNAME (BASO)', '', '', '', '', ''],
         [`Nomor Dokumen: ${baNomor}`, '', '', '', '', ''],
         ['', '', '', '', '', ''],
@@ -9126,7 +9089,7 @@
       XLSX.utils.book_append_sheet(wb, wsBa, 'BERITA_ACARA_SO');
 
       const safeDate = sysDateLabel.replace(/[^a-zA-Z0-9]+/g, '_');
-      const fileName = `IKA_SO_${whLabel}_${safeDate}_HASIL.xlsx`;
+      const fileName = `ICM_SO_${whLabel}_${safeDate}_HASIL.xlsx`;
       applyProfessionalExcelDesign(wb);
       XLSX.writeFile(wb, fileName);
       showToast(`File Excel SO (${countedTotalItems} item terhitung + Berita Acara) berhasil diunduh!`);
@@ -9235,7 +9198,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allItems, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `IKA_SO_BACKUP_${new Date().toISOString().slice(0,10)}.json`);
+      downloadAnchor.setAttribute("download", `ICM_SO_BACKUP_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -12817,7 +12780,7 @@ function doPost(e) {
     if (!isUserAllowedBranchServer_(checker, branch)) {
       return jsonOut_({
         status: 'error',
-        message: 'Akses ditolak: Hanya user ANDRI, ESTI, dan DELLA pada cabang CIRARAP / PROKLAMASI.'
+        message: 'Akses ditolak: User tidak terdaftar atau tidak diizinkan pada cabang tersebut.'
       });
     }
 
@@ -14424,7 +14387,7 @@ function doPost(e) {
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Database Barang');
         applyProfessionalExcelDesign(wb);
-      XLSX.writeFile(wb, `Database_Barang_IKA_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.writeFile(wb, `Database_Barang_ICM_${new Date().toISOString().slice(0, 10)}.xlsx`);
         showToast('Excel Database Barang diunduh!');
       });
 
@@ -14927,7 +14890,7 @@ function doPost(e) {
     (function() {
       async function shareCurrentHtmlFile() {
         const buildNum = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? DEFAULT_APP_BUILD_NUMBER : '46';
-        const fileName = `APPS_SO_IKA${buildNum}.html`;
+        const fileName = `APPS_SO_ICM${buildNum}.html`;
         const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
         const file = new File([blob], fileName, { type: 'text/html' });
@@ -15413,34 +15376,5 @@ function doPost(e) {
       });
 
 </script>
-
-  <script id="ios-safari-runtime-fix">
-    (function() {
-      function updateIosViewportVars() {
-        var vh = window.innerHeight * 0.01;
-        document.documentElement.style.setProperty('--vh', vh + 'px');
-      }
-      updateIosViewportVars();
-      window.addEventListener('resize', updateIosViewportVars, { passive: true });
-      window.addEventListener('orientationchange', function() {
-        setTimeout(updateIosViewportVars, 180);
-      }, { passive: true });
-
-      // Ensure focused inputs inside modals/sheets scroll cleanly into view above iOS keyboard
-      document.addEventListener('focusin', function(e) {
-        var el = e.target;
-        if (!el || !el.closest) return;
-        var sheet = el.closest('.modal-sheet');
-        if (sheet) {
-          setTimeout(function() {
-            try {
-              el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-            } catch (_) {}
-          }, 260);
-        }
-      }, { passive: true });
-    })();
-  </script>
-
 </body>
 </html>
