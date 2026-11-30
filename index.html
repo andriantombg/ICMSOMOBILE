@@ -10745,7 +10745,7 @@
       } catch (e) {}
     }
 
-    const DEFAULT_APP_BUILD_NUMBER = '002';
+    const DEFAULT_APP_BUILD_NUMBER = '003';
 
     function getDynamicAppVersionCode() {
       const metaEl = document.querySelector('meta[name="mbg-app-version"]');
@@ -12419,7 +12419,7 @@
       if (btnCopyScript) {
         btnCopyScript.addEventListener('click', async () => {
           const gasCode = `// =========================================================================
-// GOOGLE APPS SCRIPT (Code.gs) — VERSI 26.11.002 (SESUAI STRUKTUR GSHEET)
+// GOOGLE APPS SCRIPT (Code.gs) — VERSI 26.11.003 (SESUAI STRUKTUR GSHEET)
 // PT INDOCHEM CIPTA MANDIRI (CABANG: CIRARAP & PROKLAMASI)
 // Kolom Sheet SO_<CABANG>:
 // A: NO | B: LOKASI GUDANG | C: KODE BARANG MAS | D: NAMA BARANG
@@ -12744,7 +12744,7 @@ function doGet(e) {
       status: 'ok',
       company: 'PT INDOCHEM CIPTA MANDIRI',
       customCategories: customCategoriesList,
-      appVersion: '26.11.002',
+      appVersion: '26.11.003',
       branch: branch,
       sheetName: 'SO_' + branch,
       warehouseName: branch,
@@ -14889,7 +14889,7 @@ function doPost(e) {
   <script>
     (function() {
       async function shareCurrentHtmlFile() {
-        const buildNum = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? DEFAULT_APP_BUILD_NUMBER : '46';
+        const buildNum = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? DEFAULT_APP_BUILD_NUMBER : '003';
         const fileName = `APPS_SO_ICM${buildNum}.html`;
         const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -14938,7 +14938,7 @@ function doPost(e) {
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Pembaruan Aplikasi Tersedia</span>
-          <span id="hostingNewVersionBadge" class="px-1.5 py-0.5 rounded bg-white/20 text-[10px] font-mono font-bold">v26.11.60</span>
+          <span id="hostingNewVersionBadge" class="px-1.5 py-0.5 rounded bg-white/20 text-[10px] font-mono font-bold">v26.11.003</span>
         </div>
         <p id="hostingUpdateDesc" class="text-xs text-blue-50 mt-0.5 leading-snug">
           Versi terbaru di server hosting telah aktif. Muat ulang sekarang agar fitur &amp; data sinkron (inputan lokal tetap aman).
@@ -14958,7 +14958,7 @@ function doPost(e) {
   <script>
     (function() {
       // Auto-detect new hosted HTML version (GitHub Pages / Cloudflare / Netlify / Web Server)
-      const CURRENT_BUILD = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? String(DEFAULT_APP_BUILD_NUMBER).trim() : '59';
+      const CURRENT_BUILD = (typeof DEFAULT_APP_BUILD_NUMBER !== 'undefined') ? String(DEFAULT_APP_BUILD_NUMBER).trim() : '003';
       let detectedRemoteVersion = '';
       let updateDismissedAt = 0;
 
@@ -15000,7 +15000,7 @@ function doPost(e) {
         try {
           const rawPath = window.location.pathname || 'index.html';
           const targetPath = rawPath.endsWith('/') ? (rawPath + 'index.html') : rawPath;
-          const freshUrl = `${targetPath}?_nocache=${Date.now()}&v=${encodeURIComponent(detectedRemoteVersion || '26.11.002')}`;
+          const freshUrl = `${targetPath}?_nocache=${Date.now()}&v=${encodeURIComponent(detectedRemoteVersion || '26.11.003')}`;
           const res = await fetch(freshUrl, {
             method: 'GET',
             cache: 'no-store',
@@ -15078,9 +15078,15 @@ function doPost(e) {
           const htmlText = await res.text();
           const metaMatch = htmlText.match(/<meta\s+name=["']mbg-app-version["']\s+content=["']([^"']+)["']/i);
           const constMatch = htmlText.match(/const\s+DEFAULT_APP_BUILD_NUMBER\s*=\s*['"](\d+)['"]/);
-          const remoteVer = metaMatch ? metaMatch[1].trim() : (constMatch ? `26.11.${constMatch[1]}` : '');
+          const rawRemoteVer = metaMatch ? metaMatch[1].trim() : (constMatch ? `26.11.${constMatch[1]}` : '');
+          const normalizeVerKey = (vStr) => {
+            const m = String(vStr || '').trim().match(/^(\d+)\.(\d+)\.(\d+)$/);
+            if (!m) return String(vStr || '').trim();
+            return `${parseInt(m[1], 10)}.${parseInt(m[2], 10)}.${parseInt(m[3], 10)}`;
+          };
           const localVer = `26.11.${CURRENT_BUILD}`;
-          if (remoteVer && remoteVer !== localVer) {
+          const remoteVer = rawRemoteVer;
+          if (remoteVer && normalizeVerKey(remoteVer) !== normalizeVerKey(localVer)) {
             showHostingUpdateNotification(remoteVer, true);
           } else if (manualCheck && typeof showToast === 'function') {
             showToast(`Aplikasi sudah versi terbaru (v${localVer})`);
