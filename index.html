@@ -1742,6 +1742,29 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;
   padding:8px 10px;border-radius:7px;line-height:1.45;
 }
+
+/* ==================== MODUL 7D: KROSCEK KARTU STOCK VS MUTASI (V66 IKA ARCHITECTURE) ==================== */
+table.ksmut-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:11.6px;font-variant-numeric:tabular-nums;background:#fff;}
+table.ksmut-tbl thead tr.ksmut-top th{position:sticky;top:0;z-index:14;padding:6px 8px;font-weight:800;font-size:11.2px;text-align:center;border-bottom:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;}
+table.ksmut-tbl thead tr.ksmut-top th.ks-hd{background:#1E3A8A;color:#FFFFFF;}
+table.ksmut-tbl thead tr.ksmut-top th.mut-hd{background:#065F46;color:#FFFFFF;}
+table.ksmut-tbl thead tr.ksmut-top th.cmp-hd{background:#334155;color:#FFFFFF;}
+table.ksmut-tbl thead tr.ksmut-sub th{position:sticky;top:29px;z-index:13;background:#F1F5F9;color:#0F172A;font-weight:700;padding:6px 8px;border-bottom:2px solid #CBD5E1;border-right:1px solid #E2E8F0;white-space:nowrap;text-align:left;}
+table.ksmut-tbl thead tr.ksmut-sub th.num{text-align:right !important;}
+table.ksmut-tbl thead tr.ksmut-sub th.ctr{text-align:center !important;}
+table.ksmut-tbl td{padding:5px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #F1F5F9;vertical-align:middle;white-space:nowrap;}
+table.ksmut-tbl td.ksmut-sep{border-left:2px solid #94A3B8 !important;}
+table.ksmut-tbl tr.ksmut-item-hd td{background:linear-gradient(90deg,#DBEAFE 0%,#EFF6FF 100%) !important;color:#0F172A !important;font-weight:800;font-size:12.2px;border-top:2.5px solid #2563EB;border-bottom:1.5px solid #93C5FD;padding:7px 10px;white-space:normal;}
+table.ksmut-tbl tr.ksmut-sa td{background:#FFFBEB !important;color:#78350F;font-weight:600;}
+table.ksmut-tbl tr.ksmut-ok td{background:#FFFFFF;}
+table.ksmut-tbl tr.ksmut-ok:hover td{background:#F8FAFC;}
+table.ksmut-tbl tr.ksmut-diff td{background:#FFF5F5 !important;}
+table.ksmut-tbl tr.ksmut-diff:hover td{background:#FEE2E2 !important;}
+table.ksmut-tbl tr.ksmut-only-ks td{background:#FEFCE8 !important;}
+table.ksmut-tbl tr.ksmut-only-mut td{background:#EFF6FF !important;}
+table.ksmut-tbl tr.ksmut-tot td{background:#0F172A !important;color:#FFFFFF !important;font-weight:800;border-top:2px solid #334155;padding:7px 8px;}
+table.ksmut-tbl td.ksmut-err-cell{background:#FEE2E2 !important;color:#991B1B !important;font-weight:800;}
+table.ksmut-tbl td.ksmut-ok-cell{color:#166534;font-weight:700;}
 </style>
 </head>
 <body>
@@ -1806,6 +1829,11 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
         <span class="nav-txt"><span>7. Persediaan</span><span class="nav-sub">List • Mapping • KS CRP • Kroscek HTML</span></span>
         <span class="nav-badge" id="nb-persediaan">0</span>
       </button>
+      <button class="nav-btn" data-mod="so" title="Stock Opname (3-Arah: SO vs Mutasi ERP vs Kartu Stock)" onclick="switchMod('so')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        <span class="nav-txt"><span>Stock Opname</span><span class="nav-sub">Analisa Selisih SO vs ERP &amp; KS</span></span>
+        <span class="nav-badge" id="nb-so">0</span>
+      </button>
 
       <div class="sb-sec">Pajak, Laporan &amp; AI</div>
       <button class="nav-btn" data-mod="perpajakan" title="8. Perpajakan" onclick="switchMod('perpajakan')">
@@ -1834,11 +1862,11 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
         <span class="nav-badge green" id="nb-chat">AI</span>
       </button>
     </nav>
-    <div class="sb-foot" title="PT Indochem Cipta Mandiri — v59 Status GJ Diperbaiki Lintas Modul • Filter Kolom Tabel • % MoM Laba Rugi • Offline-Ready">
+    <div class="sb-foot" title="PT Indochem Cipta Mandiri — v68 Status GJ Diperbaiki Lintas Modul • Filter Kolom Tabel • % MoM Laba Rugi • Offline-Ready">
       <span class="sb-live-dot"></span>
       <div class="sb-foot-txt">
         <div style="color:#E2E8F0;font-weight:700;font-size:11.3px;">PT Indochem Cipta Mandiri</div>
-        <span style="color:#38BDF8;font-weight:800;">v59</span> <span style="color:#64748B;">• Status GJ Diperbaiki Lintas Modul • Filter Kolom Tabel • % MoM Laba Rugi • Offline-Ready</span>
+        <span style="color:#38BDF8;font-weight:800;">v68</span> <span style="color:#64748B;">• Status GJ Diperbaiki Lintas Modul • Filter Kolom Tabel • % MoM Laba Rugi • Offline-Ready</span>
       </div>
     </div>
   </aside>
@@ -1869,6 +1897,7 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
           <span class="pill" id="pill-ks" title="Upload Kartu Stock Cirarap (CRP)"><span class="pill-dot"></span>KS: 0</span>
           <span class="pill" id="pill-ar" title="Upload Kartu Customer (AR)"><span class="pill-dot"></span>AR: 0</span>
           <span class="pill" id="pill-ap" title="Upload List Hutang (AP)"><span class="pill-dot"></span>AP: 0</span>
+          <span class="pill" id="pill-so" title="Upload Hasil Stock Opname (SO)"><span class="pill-dot"></span>SO: 0</span>
         </div>
         <button class="btn btn-outline btn-sm" id="btn-tbl-density" onclick="toggleTableDensity()" title="Ubah kerapatan baris tabel (Nyaman / Padat)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1899,6 +1928,7 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
       <button class="mob-tab" data-mod="produksi" onclick="switchMod('produksi')">5. Produksi</button>
       <button class="mob-tab" data-mod="pembelian" onclick="switchMod('pembelian')">6. Pembelian</button>
       <button class="mob-tab" data-mod="persediaan" onclick="switchMod('persediaan')">7. Persediaan</button>
+      <button class="mob-tab" data-mod="so" onclick="switchMod('so')">Stock Opname</button>
       <button class="mob-tab" data-mod="perpajakan" onclick="switchMod('perpajakan')">8. Perpajakan</button>
       <button class="mob-tab" data-mod="lapkeu" onclick="switchMod('lapkeu')">9. Lap. Keuangan</button>
       <button class="mob-tab" data-mod="piutang" onclick="switchMod('piutang')">10. Piutang</button>
@@ -1915,7 +1945,7 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
           <div class="nii-hero-left">
             <span class="nii-hero-chip">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              PT Indochem Cipta Mandiri &bull; Enterprise Audit Suite v59
+              PT Indochem Cipta Mandiri &bull; Enterprise Audit Suite v68
             </span>
             <div class="nii-hero-title">Pusat Kontrol Kroscek Accounting, Produksi &amp; Persediaan</div>
             <div class="nii-hero-desc">
@@ -2412,6 +2442,32 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
             </div>
             <div class="up-meta" id="meta-ap"></div>
             <div class="up-err-msg" id="err-ap"></div>
+          </div>
+
+          <!-- CARD UPLOAD HASIL STOCK OPNAME (SO) -->
+          <div class="up-card" id="card-so" ondragover="onDragOver(event,'so')" ondragleave="onDragLeave(event,'so')" ondrop="onDropFile(event,'so')">
+            <div class="up-head">
+              <div class="up-head-l">
+                <span class="up-ico c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+                <div style="min-width:0;">
+                  <div class="up-name">12. Hasil Stock Opname (SO)</div>
+                  <div class="up-desc"><code>ICM - SO 17DEC26.xlsx</code> (Sheet <code>HASIL_SO</code> / <code>REKAP_SELISIH</code>)</div>
+                </div>
+              </div>
+              <span class="up-badge" id="badge-so">Belum Upload</span>
+            </div>
+            <div class="up-btns">
+              <label for="inp-so-excel" class="btn btn-outline" style="cursor:pointer;">Upload Excel</label>
+              <label for="inp-so-csv" class="btn btn-primary" style="cursor:pointer;">Upload CSV ⚡</label>
+            </div>
+            <input type="file" style="position:fixed;left:-9999px;top:-9999px;opacity:0;width:1px;height:1px;" id="inp-so-excel" accept=".xls,.xlsx" onchange="handleFileSelect(event,'so')">
+            <input type="file" style="position:fixed;left:-9999px;top:-9999px;opacity:0;width:1px;height:1px;" id="inp-so-csv" accept=".csv,.txt" onchange="handleFileSelect(event,'so')">
+            <div class="prog-wrap" id="prog-so">
+              <div class="prog-bar-bg"><div class="prog-bar-fill" id="pbar-so"></div></div>
+              <div class="prog-txt"><span id="ptxt-so">Menunggu...</span><span id="ppct-so">0%</span></div>
+            </div>
+            <div class="up-meta" id="meta-so"></div>
+            <div class="up-err-msg" id="err-so"></div>
           </div>
         </div>
 
@@ -3767,9 +3823,13 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
               <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="st-pill" id="cnt-inv-ks">0 selisih</span></span>
               <span class="st-body"><span class="st-title">3. Kroscek vs Kartu Stock (CRP)</span><span class="st-desc">Perbandingan Qty Kartu Stock vs List Sistem Cirarap</span></span>
             </button>
+            <button class="subtab st-cyan" id="invtab-ksmut" onclick="switchPersediaanTab('ksmut')">
+              <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg></span><span class="st-pill" id="cnt-inv-ksmut">0 trx</span></span>
+              <span class="st-body"><span class="st-title">4. Kroscek KS vs Mutasi</span><span class="st-desc">Side-by-Side Kartu Stock vs Mutasi ERP (Saldo Berjalan)</span></span>
+            </button>
             <button class="subtab st-amber" id="invtab-krosgl" onclick="switchPersediaanTab('krosgl')">
               <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></span><span class="st-pill" id="cnt-inv-krosgl">Upload HTML</span></span>
-              <span class="st-body"><span class="st-title">4. Kroscek GL, List &amp; Mutasi</span><span class="st-desc">Integrasi file HTML Kroscek Persediaan terpisah</span></span>
+              <span class="st-body"><span class="st-title">5. Kroscek GL, List &amp; Mutasi</span><span class="st-desc">Integrasi file HTML Kroscek Persediaan terpisah</span></span>
             </button>
           </div>
         </div>
@@ -3999,6 +4059,60 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
           </div>
         </div>
 
+        <!-- SUB-TAB 7D: KROSCEK KARTU STOCK VS MUTASI PERSEDIAAN (SIDE-BY-SIDE ALA DASHBOARD IKA v66) -->
+        <div id="inv-view-ksmut" style="display:none;">
+          <div class="toolbar">
+            <button class="back-btn back-btn-sub js-nav-back" onclick="navigateBack()" title="Back ke halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg><span>Back</span></button><span class="back-btn-sep"></span>
+            <div class="fg"><label>Tahun:</label><select class="sel" id="ksmut-year" onchange="populateKSMutItemDropdown();renderKroscekKSVsMutasi()"></select></div>
+            <div class="fg fg-range" title="Rentang periode transaksi Kartu Stock vs Mutasi"><label>Periode:</label><select class="sel" id="ksmut-month" onchange="syncMonthRange('ksmut','from');renderKroscekKSVsMutasi()"></select><span class="fg-range-sep">s/d</span><select class="sel" id="ksmut-month-to" onchange="syncMonthRange('ksmut','to');renderKroscekKSVsMutasi()"></select></div>
+            <div class="fg"><label>Gudang:</label>
+              <select class="sel" id="ksmut-gdg" onchange="populateKSMutItemDropdown();renderKroscekKSVsMutasi()">
+                <option value="CRP" selected>CRP (Cirarap)</option>
+                <option value="all">Semua Gudang</option>
+              </select>
+            </div>
+            <div class="fg"><label>Cari Barang:</label>
+              <input class="inp" id="ksmut-item-search" placeholder="Filter dropdown barang..." style="width:155px;" oninput="filterKSMutItemDropdown()">
+            </div>
+            <div class="fg"><label>Barang:</label>
+              <select class="sel" id="ksmut-item" style="min-width:230px;max-width:340px;" onchange="renderKroscekKSVsMutasi()">
+                <option value="all">Semua Barang (Maks 25 Item)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Status:</label>
+              <select class="sel" id="ksmut-status" onchange="renderKroscekKSVsMutasi()">
+                <option value="all" selected>Semua Baris</option>
+                <option value="diff_all">Hanya Bermasalah (Selisih / Tidak Ada)</option>
+                <option value="diff">Selisih Qty (KS &ne; Mutasi)</option>
+                <option value="only_ks">Hanya di Kartu Stock</option>
+                <option value="only_mut">Hanya di Mutasi ERP</option>
+                <option value="ok">Cocok (Hijau)</option>
+              </select>
+            </div>
+            <input class="inp" id="ksmut-search" placeholder="Cari No. Bukti / Keterangan..." style="width:165px;" oninput="renderKroscekKSVsMutasi()">
+            <div class="spacer"></div>
+            <button class="btn btn-outline btn-xs" onclick="triggerUpload('ks','excel')">+ Upload KS (.xlsx)</button>
+            <button class="btn btn-outline btn-sm" onclick="refreshAllData()">Refresh</button>
+            <button class="btn btn-success btn-sm" onclick="exportKroscekKSVsMutasiExcel()">Export Side-by-Side (.xlsx)</button>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-hd">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg>
+                Kroscek Transaksi Kartu Stock (Gudang) vs Mutasi Persediaan (ERP) — Side-by-Side Saldo Berjalan
+              </div>
+              <span class="badge b-blue" id="ksmut-badge">0 baris</span>
+            </div>
+            <div class="card-bd" style="padding:0;">
+              <div class="tbl-wrap" id="ksmut-tbl-wrap" style="border:none;border-radius:0;max-height:72vh;">
+                <table class="ksmut-tbl" id="ksmut-main-tbl"></table>
+              </div>
+              <div class="pager" id="ksmut-foot"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- SUB-TAB 7D: KROSCEK GL, LIST & MUTASI PERSEDIAAN (HTML UPLOAD TERPISAH) -->
         <div id="inv-view-krosgl" style="display:none;">
           <div class="toolbar">
@@ -4029,6 +4143,201 @@ table.sum-sub-tbl tbody tr.sum-sub-done td:nth-child(4){text-decoration:line-thr
               <button class="btn btn-outline btn-xs" onclick="toggleKrosGLFullscreen()">Tutup Layar Penuh</button>
             </div>
             <iframe class="tpl-frame" id="krosgl-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL STOCK OPNAME (ANALISA 3-ARAH: SO vs MUTASI ERP vs KARTU STOCK) ==================== -->
+      <section class="mod-pane" id="mod-so">
+        <div class="subtabs-panel theme-emerald">
+          <div class="mod-deck-orb"></div>
+          <div class="mod-deck-top">
+            <div class="mod-deck-info">
+              <span class="mod-deck-chip"><span class="sb-live-dot"></span>Modul Stock Opname &bull; Audit 3-Arah (SO &harr; Mutasi ERP &harr; Kartu Stock)</span>
+              <div class="mod-deck-title">Analisa &amp; Kroscek Detail Selisih Stock Opname</div>
+              <div class="mod-deck-sub">Membandingkan <strong>QTY Mutasi ERP per Tanggal SO</strong> dengan <strong>Hasil Fisik SO</strong> dan <strong>Kartu Stock Gudang</strong>, serta submenu <strong>Kroscek Detail Hasil SO</strong> (side-by-side transaksi khusus barang yang memiliki selisih SO atau selisih KS vs Mutasi).</div>
+            </div>
+            <div class="mod-deck-art" aria-hidden="true">
+              <svg viewBox="0 0 180 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="hero-float-1">
+                  <rect x="8" y="10" width="54" height="52" rx="9" fill="rgba(255,255,255,.12)" stroke="#6EE7B7" stroke-width="1.2"/>
+                  <rect x="16" y="20" width="24" height="5" rx="2.5" fill="#34D399"/>
+                  <rect x="16" y="30" width="38" height="4" rx="2" fill="rgba(255,255,255,.4)"/>
+                  <rect x="16" y="39" width="30" height="4" rx="2" fill="rgba(255,255,255,.28)"/>
+                  <text x="35" y="55" text-anchor="middle" fill="#A7F3D0" font-size="6.8" font-weight="800" font-family="sans-serif">SO FISIK</text>
+                </g>
+                <path class="hero-dash-flow" d="M64 36 L98 36" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                <g class="hero-float-2">
+                  <rect x="100" y="10" width="72" height="52" rx="10" fill="rgba(16,185,129,.22)" stroke="#34D399" stroke-width="1.3"/>
+                  <text x="136" y="27" text-anchor="middle" fill="#ECFDF5" font-size="7.2" font-weight="800" font-family="sans-serif">3-WAY AUDIT</text>
+                  <rect x="110" y="34" width="52" height="7" rx="3.5" fill="rgba(56,189,248,.35)"/>
+                  <rect x="110" y="45" width="40" height="7" rx="3.5" fill="rgba(251,191,36,.38)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="subtabs">
+            <button class="subtab st-emerald active" id="sotab-rekap" onclick="switchSOTab('rekap')">
+              <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span><span class="st-pill" id="cnt-so-rekap">0 selisih</span></span>
+              <span class="st-body"><span class="st-title">1. Analisa Selisih SO (3-Arah)</span><span class="st-desc">QTY Mutasi per Tgl SO vs Fisik SO vs Kartu Stock</span></span>
+            </button>
+            <button class="subtab st-cyan" id="sotab-detail" onclick="switchSOTab('detail')">
+              <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg></span><span class="st-pill" id="cnt-so-detail">0 item</span></span>
+              <span class="st-body"><span class="st-title">2. Kroscek Detail Hasil SO</span><span class="st-desc">Side-by-Side Mutasi vs Kartu Stock (Khusus Barang Selisih)</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: ANALISA SELISIH SO (3-ARAH) -->
+        <div id="so-view-rekap">
+          <div class="toolbar">
+            <button class="back-btn back-btn-sub js-nav-back" onclick="navigateBack()" title="Back ke halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg><span>Back</span></button><span class="back-btn-sep"></span>
+            <div class="fg" title="Tanggal cut-off untuk menghitung saldo Mutasi ERP &amp; Kartu Stock">
+              <label>Tgl Cut-Off SO:</label>
+              <input type="date" class="inp" id="so-cutoff" onchange="syncSOCutoff('rekap');renderStockOpname()">
+            </div>
+            <div class="fg"><label>Gudang:</label>
+              <select class="sel" id="so-gdg" onchange="syncSOGudang('rekap');renderStockOpname()">
+                <option value="CRP" selected>CRP (Cirarap)</option>
+                <option value="all">Semua Gudang</option>
+              </select>
+            </div>
+            <div class="fg"><label>Kategori SO:</label>
+              <select class="sel" id="so-kat" style="min-width:130px;" onchange="renderStockOpname()">
+                <option value="all">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="fg"><label>Filter Selisih:</label>
+              <select class="sel" id="so-diff-filter" onchange="renderStockOpname()">
+                <option value="diff_any" selected>Hanya Selisih (SO &ne; Mutasi / KS &ne; Mutasi)</option>
+                <option value="so_mut">Selisih SO vs Mutasi ERP</option>
+                <option value="ks_mut">Selisih Kartu Stock vs Mutasi ERP</option>
+                <option value="kurang">Hanya Kurang (SO &lt; Mutasi)</option>
+                <option value="lebih">Hanya Lebih (SO &gt; Mutasi)</option>
+                <option value="all">Semua Item SO</option>
+                <option value="ok">Hanya Cocok 3-Arah (0)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Diagnosa 3-Arah:</label>
+              <select class="sel" id="so-diag-filter" onchange="renderStockOpname()">
+                <option value="all" selected>Semua Diagnosa</option>
+                <option value="erp_miss">SO = KS &ne; Mutasi (Cek Input ERP)</option>
+                <option value="ks_miss">SO = Mutasi &ne; KS (KS Belum Update)</option>
+                <option value="real_diff">Mutasi = KS &ne; SO (Selisih Fisik Riil)</option>
+                <option value="all_diff">Selisih 3-Arah (SO &ne; Mutasi &ne; KS)</option>
+                <option value="no_ks">Selisih SO vs Mutasi (Tanpa Data KS)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Ceklist:</label>
+              <select class="sel" id="so-chk-filter" onchange="renderStockOpname()">
+                <option value="all">Semua</option>
+                <option value="pending">Belum Dicek</option>
+                <option value="done">Sudah Done</option>
+              </select>
+            </div>
+            <input class="inp inp-search" id="so-search" placeholder="Cari Nama Barang / Batch / Rak..." oninput="renderStockOpname()">
+            <div class="spacer"></div>
+            <button class="btn btn-primary btn-xs" onclick="triggerUpload('so','excel')">+ Upload Hasil SO (.xlsx)</button>
+            <button class="btn btn-outline btn-sm" onclick="refreshAllData()">Refresh</button>
+            <button class="btn btn-success btn-sm" onclick="exportStockOpnameExcel()">Export Analisa SO (.xlsx)</button>
+          </div>
+
+          <div class="kpi-grid kpi-grid-5" id="so-kpi-grid"></div>
+
+          <!-- REKAP PER KATEGORI -->
+          <div class="card" id="so-cat-card" style="display:none;">
+            <div class="card-hd">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                Rekap Selisih Stock Opname per Kategori (3-Arah: QTY Mutasi per Tgl SO vs Fisik SO vs Kartu Stock)
+              </div>
+              <span class="badge b-green" id="so-meta-badge">-</span>
+            </div>
+            <div class="card-bd" style="padding:0;">
+              <div class="tbl-wrap" style="border:none;border-radius:0;max-height:260px;">
+                <table class="dt" id="so-cat-tbl"></table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABEL UTAMA ANALISA SELISIH 3-ARAH -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-hd">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                Daftar Pengecekan Selisih Stock Opname (QTY Mutasi per Tgl SO vs Fisik SO vs Kartu Stock)
+              </div>
+              <span class="badge b-blue" id="so-tbl-badge">0 item</span>
+            </div>
+            <div class="card-bd" style="padding:0;">
+              <div class="tbl-wrap" style="border:none;border-radius:0;max-height:62vh;">
+                <table class="dt" id="so-main-tbl"></table>
+              </div>
+              <div class="pager" id="so-foot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: KROSCEK DETAIL HASIL SO (SIDE-BY-SIDE MUTASI VS KARTU STOCK KHUSUS BARANG SELISIH) -->
+        <div id="so-view-detail" style="display:none;">
+          <div class="toolbar">
+            <button class="back-btn back-btn-sub js-nav-back" onclick="navigateBack()" title="Back ke halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg><span>Back</span></button><span class="back-btn-sep"></span>
+            <div class="fg" title="Tanggal cut-off Stock Opname">
+              <label>Cut-Off SO:</label>
+              <input type="date" class="inp" id="sodet-cutoff" onchange="syncSOCutoff('detail');populateSODetailItemDropdown();renderSODetailKroscek()">
+            </div>
+            <div class="fg"><label>Gudang:</label>
+              <select class="sel" id="sodet-gdg" onchange="syncSOGudang('detail');populateSODetailItemDropdown();renderSODetailKroscek()">
+                <option value="CRP" selected>CRP (Cirarap)</option>
+                <option value="all">Semua Gudang</option>
+              </select>
+            </div>
+            <div class="fg"><label>Jenis Selisih:</label>
+              <select class="sel" id="sodet-scope" onchange="populateSODetailItemDropdown();renderSODetailKroscek()">
+                <option value="any" selected>Semua Barang Selisih (SO &ne; Mutasi / KS &ne; Mutasi)</option>
+                <option value="so_mut">Hanya Selisih SO vs Mutasi</option>
+                <option value="ks_mut">Hanya Selisih Kartu Stock vs Mutasi</option>
+                <option value="erp_miss">Hanya SO = KS &ne; Mutasi (Cek Input ERP)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Cari Barang:</label>
+              <input class="inp" id="sodet-item-search" placeholder="Filter barang selisih..." style="width:150px;" oninput="filterSODetailItemDropdown()">
+            </div>
+            <div class="fg"><label>Barang Selisih:</label>
+              <select class="sel" id="sodet-item" style="min-width:230px;max-width:340px;" onchange="renderSODetailKroscek()">
+                <option value="all">Semua Barang Selisih (Maks 25 Item)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Status Baris:</label>
+              <select class="sel" id="sodet-status" onchange="renderSODetailKroscek()">
+                <option value="all" selected>Semua Baris Transaksi</option>
+                <option value="diff_all">Hanya Bermasalah (Selisih / Tidak Ada)</option>
+                <option value="only_ks">Hanya di Kartu Stock</option>
+                <option value="only_mut">Hanya di Mutasi ERP</option>
+                <option value="ok">Cocok (Hijau)</option>
+              </select>
+            </div>
+            <label class="chk-lbl" title="Sembunyikan transaksi setelah tanggal Cut-Off SO"><input type="checkbox" id="sodet-only-upto" checked onchange="renderSODetailKroscek()"> Hanya s/d Tgl SO</label>
+            <input class="inp" id="sodet-search" placeholder="Cari No. Bukti / Ket..." style="width:150px;" oninput="renderSODetailKroscek()">
+            <div class="spacer"></div>
+            <button class="btn btn-outline btn-sm" onclick="refreshAllData()">Refresh</button>
+            <button class="btn btn-success btn-sm" onclick="exportSODetailKroscekExcel()">Export Detail (.xlsx)</button>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-hd">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg>
+                Kroscek Detail Hasil SO &mdash; Side-by-Side Kartu Stock vs Mutasi ERP (Khusus Barang Selisih)
+              </div>
+              <span class="badge b-blue" id="sodet-badge">0 barang selisih</span>
+            </div>
+            <div class="card-bd" style="padding:0;">
+              <div class="tbl-wrap" id="sodet-tbl-wrap" style="border:none;border-radius:0;max-height:72vh;">
+                <table class="ksmut-tbl" id="sodet-main-tbl"></table>
+              </div>
+              <div class="pager" id="sodet-foot"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -5209,6 +5518,7 @@ var MOD_TITLES = {
   produksi: "5. Produksi (Dashboard Produksi, History HPP, Formula, Analisa & Template)",
   pembelian: "6. Pembelian (Dashboard Top 10, PU/PB, GRNI & History Harga Beli)",
   persediaan: "7. Persediaan (List Persediaan, Mapping Barang & Kroscek Kartu Stock CRP)",
+  so: "Stock Opname (Analisa Selisih 3-Arah: Hasil SO vs Mutasi ERP vs Kartu Stock)",
   perpajakan: "8. Perpajakan (Ekualisasi PPN, PPh Potput, Korfis & Simulasi SPT Badan)",
   lapkeu: "9. Laporan Keuangan (Dashboard, Neraca/Bln, Laba Rugi, Cashflow Indirect, HPP & TB)",
   piutang: "10. Piutang (List Piutang, Kartu Customer & Analisa vs GL Piutang)",
@@ -5230,6 +5540,7 @@ var state = {
   prodTab: "hpp",
   buyTab: "dash",
   invTab: "list",
+  soTab: "rekap",
   taxTab: "ppn",
   lapkeuTab: "dash",
   arTab: "list",
@@ -5246,6 +5557,9 @@ var state = {
   pmData: [],
   pphData: [],
   kartuStockData: [],
+  kartuStockTxData: [],
+  soData: [],
+  soMeta: { tanggal: "", gudang: "CRP", fileName: "" },
   kartuStockMeta: { tanggal: "", gudang: "CRP" },
   arKartuData: [],
   arKartuMeta: { periodStart: "", periodEnd: "", tanggal: "", sourceType: "kartu" },
@@ -5256,7 +5570,7 @@ var state = {
   apListData: [],
   apListMeta: { tanggal: "" },
   apFxRates: loadJSON("icm_ap_fx", { IDR: 1, CNY: 2250, USD: 16200 }),
-  fileMeta: { gl: null, mut: null, sls: null, bb: null, bj: null, pk: null, pm: null, pph: null, ks: null, ar: null, ap: null },
+  fileMeta: { gl: null, mut: null, sls: null, bb: null, bj: null, pk: null, pm: null, pph: null, ks: null, ar: null, ap: null, so: null },
   navHistory: [],
   _isPoppingNav: false,
 
@@ -5279,6 +5593,7 @@ var state = {
   summaryDetailStatus: loadJSON("icm_sum_det_st", {}),
   glRowStatus: loadJSON("icm_gl_st", {}),
   salesRowStatus: loadJSON("icm_sls_st", {}),
+  soRowStatus: loadJSON("icm_so_st", {}),
 
   // Pagination & UI
   glPage: 1,
@@ -5347,6 +5662,7 @@ function savePersistedPrefs(){
   safeStorage.set("icm_sum_det_st", JSON.stringify(state.summaryDetailStatus || {}));
   safeStorage.set("icm_gl_st", JSON.stringify(state.glRowStatus));
   safeStorage.set("icm_sls_st", JSON.stringify(state.salesRowStatus));
+  safeStorage.set("icm_so_st", JSON.stringify(state.soRowStatus || {}));
   safeStorage.set("icm_tax_korfis", JSON.stringify(state.taxKorfisPct));
   safeStorage.set("icm_spt_sim", JSON.stringify(state.sptSim));
   safeStorage.set("icm_ks_map", JSON.stringify(state.ksMap));
@@ -5703,7 +6019,8 @@ async function readFileToRows(file, kind, setProg){
         pk: ["pajak keluaran","faktur pajak","nsfp","dpp"],
         pm: ["pajak masukan","faktur pajak","nsfp","dpp"],
         pph: ["pph","bukti potong","bupot","potput"],
-        ks: ["kartu stock","kartu stok","sum of qty","cirarap","crp"],
+        ks: ["fg ctg - mutasi","mutasi","no. bukti","ctg-in","ctg-out","kartu stock","kartu stok","sum of qty","cirarap","crp"],
+        so: ["hasil_so","hasil so","rekap_selisih","stock opname","qty sistem","selisih qty"],
         ar: ["kartu customer","piutang","kode customer","nama customer"],
         ap: ["kartu supplier","hutang","kode supplier","nama supplier","pemasok","vendor"]
       };
@@ -5732,6 +6049,11 @@ async function readFileToRows(file, kind, setProg){
         }
         for(var hi2 = 0; hi2 < hTokens.length; hi2++){
           if(sampleText.indexOf(hTokens[hi2]) >= 0) sc += 3;
+        }
+        if(kind === "ks"){
+          if(candLow.indexOf("mutasi") >= 0 && rowSpan > 20) sc += 15;
+          if(sampleText.indexOf("no. bukti") >= 0 && (sampleText.indexOf("ctg-in") >= 0 || sampleText.indexOf("qty-in") >= 0 || sampleText.indexOf("masuk") >= 0) && rowSpan > 20) sc += 12;
+          if(candLow === "summary" || candLow.indexOf("database") >= 0 || candLow === "kategori") sc -= 10;
         }
         if(sc > bestScore){ bestScore = sc; shName = candName; }
       }
@@ -6676,20 +6998,153 @@ function parseTaxPPhRows(rows, fileName){
   return out;
 }
 
-/* ==================== PARSER: UPLOAD KARTU STOCK (CIRARAP / CRP) ==================== */
+/* ==================== PARSER: UPLOAD KARTU STOCK (TRANSAKSI MUTASI GUDANG & SUMMARY) ==================== */
+function normKSMutGudang(g){
+  var u = String(g || "").toUpperCase().trim();
+  if(!u || u === "X" || u === "-") return "CRP";
+  if(u.indexOf("CIRARAP") >= 0 || u === "CRP" || u.indexOf("CRP") >= 0) return "CRP";
+  if(u.indexOf("PROKLAMASI") >= 0 || u === "PRK" || u.indexOf("PRK") >= 0) return "PRK";
+  if(u.indexOf("SINDUR") >= 0 || u === "SND") return "SND";
+  if(u.indexOf("GLD18") >= 0 || u.indexOf("GLD 18") >= 0) return "GLD18";
+  if(u.indexOf("GREEN") >= 0 || u === "GG") return "GG";
+  return u;
+}
+
 function parseKartuStockRows(rows, fileName){
-  var hdrIdx = -1;
-  var cm = { kat: -1, nama: -1, qty: -1, fisik: -1, cekFisik: -1, gdg: -1, kode: -1 };
   var reportDateIso = "";
   var detectedGdg = "CRP";
   var fnU = String(fileName || "").toUpperCase();
-  if(fnU.indexOf("SND") >= 0 || fnU.indexOf("SINDUR") >= 0) detectedGdg = "SND";
+  if(fnU.indexOf("PRK") >= 0 || fnU.indexOf("PROKLAMASI") >= 0) detectedGdg = "PRK";
+  else if(fnU.indexOf("SND") >= 0 || fnU.indexOf("SINDUR") >= 0) detectedGdg = "SND";
   else if(fnU.indexOf("GG") >= 0 || fnU.indexOf("GREEN") >= 0) detectedGdg = "GG";
 
+  // 1. Try detecting Transactional Kartu Stock (like ICM "FG CTG - Mutasi" or IKA Kartu Stock Transaksi)
+  var txHdrIdx = -1;
+  var tm = { tgl: -1, bukti: -1, ket: -1, sat: -1, nama: -1, nama2: -1, batch: -1, qtyIn: -1, qtyOut: -1, dusIn: -1, dusOut: -1, gdg: -1, qty: -1, kat: -1 };
+  for(var ti = 0; ti < Math.min(30, rows.length); ti++){
+    var tr = rows[ti];
+    if(!tr || tr.length < 4) continue;
+    var tmpT = {};
+    var tScore = 0;
+    for(var tc = 0; tc < tr.length; tc++){
+      var th = String(tr[tc] || "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+      if(!th) continue;
+      if(th === "tanggal" || th === "tgl" || th === "tgl." || th === "date"){ if(tmpT.tgl === undefined){ tmpT.tgl = tc; tScore += 2; } }
+      else if(th === "no. bukti" || th === "no bukti" || th === "bukti" || th === "no.bukti"){ if(tmpT.bukti === undefined){ tmpT.bukti = tc; tScore += 3; } }
+      else if(th.indexOf("keterangan") >= 0 || th.indexOf("customer") >= 0 || th === "uraian"){ if(tmpT.ket === undefined){ tmpT.ket = tc; tScore += 1; } }
+      else if(th === "satuan" || th === "sat" || th === "uom"){ if(tmpT.sat === undefined) tmpT.sat = tc; }
+      else if(th === "nama barang" || th === "nama item"){ if(tmpT.nama === undefined){ tmpT.nama = tc; tScore += 3; } }
+      else if(th === "nama barang2" || th === "nama barang 2"){ if(tmpT.nama2 === undefined) tmpT.nama2 = tc; }
+      else if(th.indexOf("batch") >= 0){ if(tmpT.batch === undefined) tmpT.batch = tc; }
+      else if(th === "ctg-in" || th === "pcs-in" || th === "qty-in" || th === "qty in" || th === "masuk" || th === "in"){ if(tmpT.qtyIn === undefined){ tmpT.qtyIn = tc; tScore += 2; } }
+      else if(th === "ctg-out" || th === "pcs-out" || th === "qty-out" || th === "qty out" || th === "keluar" || th === "out"){ if(tmpT.qtyOut === undefined){ tmpT.qtyOut = tc; tScore += 2; } }
+      else if(th === "dus-in" || th === "dus in"){ if(tmpT.dusIn === undefined) tmpT.dusIn = tc; }
+      else if(th === "dus-out" || th === "dus out"){ if(tmpT.dusOut === undefined) tmpT.dusOut = tc; }
+      else if(th === "gudang" || th === "gdg"){ if(tmpT.gdg === undefined) tmpT.gdg = tc; }
+      else if(th === "qty" || th === "net qty"){ if(tmpT.qty === undefined){ tmpT.qty = tc; tScore += 1; } }
+      else if(th === "kategori" || th === "category"){ if(tmpT.kat === undefined) tmpT.kat = tc; }
+    }
+    if(tScore >= 8 && tmpT.tgl !== undefined && tmpT.bukti !== undefined && tmpT.nama !== undefined){
+      txHdrIdx = ti;
+      tm = Object.assign(tm, tmpT);
+      break;
+    }
+  }
+
+  if(txHdrIdx >= 0){
+    var txOut = [];
+    var sumByItem = {};
+    var maxDateIso = "";
+    for(var rIdx = txHdrIdx + 1; rIdx < rows.length; rIdx++){
+      var rw = rows[rIdx];
+      if(!rw || rw.length < 4) continue;
+      var rawTgl = rw[tm.tgl];
+      var cBukti = String(rw[tm.bukti] || "").trim();
+      var cKet   = tm.ket >= 0 ? String(rw[tm.ket] || "").trim() : "";
+      var cSat   = tm.sat >= 0 ? String(rw[tm.sat] || "").trim() : "";
+      var cNama  = String(rw[tm.nama] || (tm.nama2 >= 0 ? rw[tm.nama2] : "") || "").trim();
+      var cBatch = tm.batch >= 0 ? String(rw[tm.batch] || "").trim() : "";
+      var cGdgRaw= tm.gdg >= 0 ? String(rw[tm.gdg] || "").trim() : "";
+      var cKat   = tm.kat >= 0 ? String(rw[tm.kat] || "").trim() : "";
+
+      if(!cNama || cNama.toLowerCase() === "x" || cNama.toLowerCase() === "grand total" || cNama.toLowerCase() === "(blank)") continue;
+      if(String(rawTgl || "").trim().toLowerCase() === "x" || cGdgRaw.toLowerCase() === "x") continue;
+      if(cBukti.toLowerCase() === "grand total") continue;
+
+      var dt = parseDateFlex(rawTgl);
+      var qIn  = tm.qtyIn >= 0 ? Math.abs(parseNum(rw[tm.qtyIn])) : 0;
+      var qOut = tm.qtyOut >= 0 ? Math.abs(parseNum(rw[tm.qtyOut])) : 0;
+      var qNetCol = tm.qty >= 0 ? parseNum(rw[tm.qty]) : 0;
+      if(qIn === 0 && qOut === 0 && qNetCol !== 0){
+        if(qNetCol > 0) qIn = qNetCol;
+        else qOut = Math.abs(qNetCol);
+      }
+      if(!dt && qIn === 0 && qOut === 0) continue;
+
+      var nbU = cBukti.toUpperCase();
+      var ketU = cKet.toUpperCase();
+      var isSA = (nbU.indexOf("SALDO AWAL") >= 0 || nbU.indexOf("STOK AWAL") >= 0 || nbU === "SA" || ketU.indexOf("SALDO AWAL") >= 0);
+      var isHapus = (nbU.indexOf("PENGHAPUSAN") >= 0 || ketU.indexOf("PENGHAPUSAN") >= 0 || ketU.indexOf("HAPUS STOK") >= 0);
+      var gdgNorm = normKSMutGudang(cGdgRaw || detectedGdg);
+      var normNm = cNama.replace(/\s+/g, " ").trim().toUpperCase();
+      var iso = dt ? dt.iso : "";
+      if(iso && (!maxDateIso || iso > maxDateIso)) maxDateIso = iso;
+
+      var txObj = {
+        rowNum: rIdx + 1,
+        tanggal: iso,
+        tahun: dt ? dt.y : 0,
+        bulan: dt ? dt.m : 0,
+        noBukti: cBukti || "-",
+        keterangan: cKet,
+        satuan: cSat || "CTG",
+        namaBarang: cNama,
+        normKey: normNm,
+        batchNumber: cBatch,
+        gudang: gdgNorm,
+        kategori: cKat || classifyICMItemCategory(cNama, cSat, ""),
+        qtyIn: qIn,
+        qtyOut: qOut,
+        isSaldoAwal: isSA,
+        isPenghapusan: isHapus
+      };
+      txOut.push(txObj);
+
+      var sKey = gdgNorm + "|" + normNm;
+      if(!sumByItem[sKey]){
+        sumByItem[sKey] = {
+          rowNum: rIdx + 1,
+          gudang: gdgNorm,
+          kategori: txObj.kategori,
+          kodeKS: "",
+          namaBarang: cNama,
+          normKey: normNm,
+          qtyKS: 0,
+          qtyFisik: null,
+          qtyCekFisik: null,
+          tanggal: ""
+        };
+      }
+      sumByItem[sKey].qtyKS += (qIn - qOut);
+      if(iso && (!sumByItem[sKey].tanggal || iso > sumByItem[sKey].tanggal)) sumByItem[sKey].tanggal = iso;
+    }
+
+    if(txOut.length > 0){
+      var sumArr = Object.keys(sumByItem).map(function(k){
+        var o = sumByItem[k];
+        if(!o.tanggal) o.tanggal = maxDateIso;
+        return o;
+      }).sort(function(a, b){ return a.namaBarang.localeCompare(b.namaBarang, "id-ID"); });
+      return { rows: sumArr, txRows: txOut, tanggal: maxDateIso || "-", gudang: detectedGdg };
+    }
+  }
+
+  // 2. Fallback: Summary-only Kartu Stock format (Kategori, Nama Barang, Sum of QTY)
+  var hdrIdx = -1;
+  var cm = { kat: -1, nama: -1, qty: -1, fisik: -1, cekFisik: -1, gdg: -1, kode: -1 };
   for(var i = 0; i < Math.min(50, rows.length); i++){
     var r = rows[i];
     if(!r || r.length < 2) continue;
-    // Detect report date in top banner rows
     if(!reportDateIso && i < 6){
       for(var dc = 0; dc < Math.min(4, r.length); dc++){
         var tryD = parseDateFlex(r[dc]);
@@ -6707,7 +7162,7 @@ function parseKartuStockRows(rows, fileName){
         if(tmp.nama === undefined){ tmp.nama = c; score += 3; }
       } else if(h === "kode barang" || h === "kode" || h === "kode item"){
         if(tmp.kode === undefined){ tmp.kode = c; score += 1; }
-      } else if(h === "sum of qty" || h === "qty" || h === "qty akhir" || h === "saldo akhir" || h === "saldo" || h === "stock" || h === "stok" || h === "qty kartu stock" || h === "qty ks" || h === "sisa stok" || h === "stok akhir" || h === "jumlah"){
+      } else if(h === "sum of qty" || h === "qty" || h === "qty akhir" || h === "saldo akhir" || h === "saldo" || h === "stock" || h === "stok" || h === "qty kartu stock" || h === "qty ks" || h === "sisa stok" || h === "stok akhir" || h === "jumlah" || h === "saldo ctg"){
         if(tmp.qty === undefined){ tmp.qty = c; score += 3; }
       } else if(h.indexOf("qty fisik") >= 0 || h === "fisik"){
         if(tmp.fisik === undefined){ tmp.fisik = c; score += 1; }
@@ -6725,37 +7180,37 @@ function parseKartuStockRows(rows, fileName){
   }
 
   if(hdrIdx < 0){
-    throw new Error("Header kolom Kartu Stock tidak dikenali. Pastikan tersedia kolom Nama Barang dan Sum of QTY / Qty.");
+    throw new Error("Header kolom Kartu Stock tidak dikenali. Pastikan tersedia sheet transaksi (TANGGAL, NO. BUKTI, NAMA BARANG, CTG-IN/OUT) atau rekap (Nama Barang & Sum of QTY).");
   }
 
   var out = [];
   var curKat = "";
-  for(var rIdx = hdrIdx + 1; rIdx < rows.length; rIdx++){
-    var rw = rows[rIdx];
-    if(!rw || rw.length < 2) continue;
-    var cKat  = cm.kat >= 0 ? String(rw[cm.kat] || "").trim() : "";
-    var cNama = cm.nama >= 0 ? String(rw[cm.nama] || "").trim() : "";
-    var cKode = cm.kode >= 0 ? String(rw[cm.kode] || "").trim() : "";
-    var cGdg  = cm.gdg >= 0 ? String(rw[cm.gdg] || "").trim() : "";
+  for(var rIdx2 = hdrIdx + 1; rIdx2 < rows.length; rIdx2++){
+    var rw2 = rows[rIdx2];
+    if(!rw2 || rw2.length < 2) continue;
+    var cKat2  = cm.kat >= 0 ? String(rw2[cm.kat] || "").trim() : "";
+    var cNama2 = cm.nama >= 0 ? String(rw2[cm.nama] || "").trim() : "";
+    var cKode2 = cm.kode >= 0 ? String(rw2[cm.kode] || "").trim() : "";
+    var cGdg2  = cm.gdg >= 0 ? String(rw2[cm.gdg] || "").trim() : "";
 
-    var katLow = cKat.toLowerCase();
-    var nmLow  = cNama.toLowerCase();
+    var katLow = cKat2.toLowerCase();
+    var nmLow  = cNama2.toLowerCase();
     if(katLow.indexOf("grand total") >= 0 || nmLow.indexOf("grand total") >= 0 || katLow === "total" || nmLow === "total" || nmLow === "(blank)") continue;
-    if(!cNama) continue; // skip blank spacer rows (which sometimes carry stray physical-check subtotals)
+    if(!cNama2) continue;
 
-    if(cKat) curKat = cKat;
-    var qKS = parseNum(rw[cm.qty]);
-    var qFis = (cm.fisik >= 0 && rw[cm.fisik] !== "" && rw[cm.fisik] !== null && rw[cm.fisik] !== undefined) ? parseNum(rw[cm.fisik]) : null;
-    var qCek = (cm.cekFisik >= 0 && rw[cm.cekFisik] !== "" && rw[cm.cekFisik] !== null && rw[cm.cekFisik] !== undefined) ? parseNum(rw[cm.cekFisik]) : null;
+    if(cKat2) curKat = cKat2;
+    var qKS = parseNum(rw2[cm.qty]);
+    var qFis = (cm.fisik >= 0 && rw2[cm.fisik] !== "" && rw2[cm.fisik] !== null && rw2[cm.fisik] !== undefined) ? parseNum(rw2[cm.fisik]) : null;
+    var qCek = (cm.cekFisik >= 0 && rw2[cm.cekFisik] !== "" && rw2[cm.cekFisik] !== null && rw2[cm.cekFisik] !== undefined) ? parseNum(rw2[cm.cekFisik]) : null;
 
-    var normNm = cNama.replace(/\s+/g, " ").trim().toUpperCase();
+    var normNm2 = cNama2.replace(/\s+/g, " ").trim().toUpperCase();
     out.push({
-      rowNum: rIdx + 1,
-      gudang: cGdg || detectedGdg,
-      kategori: cKat || curKat || "(Tanpa Kategori)",
-      kodeKS: cKode,
-      namaBarang: cNama,
-      normKey: normNm,
+      rowNum: rIdx2 + 1,
+      gudang: normKSMutGudang(cGdg2 || detectedGdg),
+      kategori: cKat2 || curKat || "(Tanpa Kategori)",
+      kodeKS: cKode2,
+      namaBarang: cNama2,
+      normKey: normNm2,
       qtyKS: qKS,
       qtyFisik: qFis,
       qtyCekFisik: qCek,
@@ -6766,7 +7221,7 @@ function parseKartuStockRows(rows, fileName){
   if(out.length === 0){
     throw new Error("Tidak ditemukan baris barang yang valid pada file Kartu Stock.");
   }
-  return { rows: out, tanggal: reportDateIso || "-", gudang: detectedGdg };
+  return { rows: out, txRows: [], tanggal: reportDateIso || "-", gudang: detectedGdg };
 }
 
 /* ==================== ENGINE 6: FORMULA PRODUKSI (KROSCEK BB & BJ BY NO. BUKTI) ==================== */
@@ -11860,24 +12315,1401 @@ window.switchPersediaanTab = function(tab){
   var tList   = document.getElementById("invtab-list");
   var tMap    = document.getElementById("invtab-map");
   var tKs     = document.getElementById("invtab-ks");
+  var tKsMut  = document.getElementById("invtab-ksmut");
   var tKrosGL = document.getElementById("invtab-krosgl");
   if(tList)   tList.classList.toggle("active",   state.invTab === "list");
   if(tMap)    tMap.classList.toggle("active",    state.invTab === "map");
   if(tKs)     tKs.classList.toggle("active",     state.invTab === "ks");
+  if(tKsMut)  tKsMut.classList.toggle("active",  state.invTab === "ksmut");
   if(tKrosGL) tKrosGL.classList.toggle("active", state.invTab === "krosgl");
   var vList   = document.getElementById("inv-view-list");
   var vMap    = document.getElementById("inv-view-map");
   var vKs     = document.getElementById("inv-view-ks");
+  var vKsMut  = document.getElementById("inv-view-ksmut");
   var vKrosGL = document.getElementById("inv-view-krosgl");
   if(vList)   vList.style.display   = (state.invTab === "list")   ? "block" : "none";
   if(vMap)    vMap.style.display    = (state.invTab === "map")    ? "block" : "none";
   if(vKs)     vKs.style.display     = (state.invTab === "ks")     ? "block" : "none";
+  if(vKsMut)  vKsMut.style.display  = (state.invTab === "ksmut")  ? "block" : "none";
   if(vKrosGL) vKrosGL.style.display = (state.invTab === "krosgl") ? "block" : "none";
   if(state.invTab === "list"){ populateInvGudangDropdown(); renderPersediaan(); }
   else if(state.invTab === "map"){ populateKSKategoriDropdowns(); renderKartuStockMapping(); }
   else if(state.invTab === "ks"){ populateKSKategoriDropdowns(); renderKroscekKartuStock(); }
+  else if(state.invTab === "ksmut"){ populateKSMutDropdowns(); renderKroscekKSVsMutasi(); }
   else if(state.invTab === "krosgl"){ renderKroscekPersediaanHTMLView(); }
 };
+
+/* ==================== ENGINE & RENDER: KROSCEK KARTU STOCK VS MUTASI PERSEDIAAN (IKA v66 ARCHITECTURE) ==================== */
+var _ksmutAllItemOptions = [];
+
+function normBuktiForKSMut(nb){
+  return String(nb || "").toUpperCase().replace(/\s+/g, "").trim();
+}
+
+function normItemKeyForKSMut(s){
+  return String(s || "").toUpperCase().replace(/\s+/g, " ").trim();
+}
+
+function populateKSMutDropdowns(){
+  var gdgSel = document.getElementById("ksmut-gdg");
+  if(gdgSel){
+    var prevG = gdgSel.value || "CRP";
+    var gSet = { "CRP": 1 };
+    for(var i = 0; i < state.kartuStockTxData.length; i++){
+      var g1 = normKSMutGudang(state.kartuStockTxData[i].gudang);
+      if(g1) gSet[g1] = 1;
+    }
+    for(var j = 0; j < state.mutasiData.length; j++){
+      var g2 = normKSMutGudang(state.mutasiData[j].gudang);
+      if(g2) gSet[g2] = 1;
+    }
+    var gList = Object.keys(gSet).sort();
+    var gh = '<option value="all">Semua Gudang</option>';
+    for(var k = 0; k < gList.length; k++){
+      var gc = gList[k];
+      var glbl = gc === "CRP" ? "CRP (Cirarap)" : (gc === "PRK" ? "PRK (Proklamasi)" : gc);
+      gh += '<option value="' + escAttr(gc) + '">' + escHtml(glbl) + '</option>';
+    }
+    gdgSel.innerHTML = gh;
+    if(gSet[prevG] || prevG === "all") gdgSel.value = prevG;
+    else gdgSel.value = "CRP";
+  }
+  populateKSMutItemDropdown();
+}
+window.populateKSMutDropdowns = populateKSMutDropdowns;
+
+function buildKSMutBuckets(yv, gdgF){
+  var ksByItem = {};
+  var mutByItem = {};
+  var itemLabels = {};
+  var yNum = (yv && yv !== "all") ? parseInt(yv, 10) : 0;
+
+  // Build reverse lookup: ERP kode/nama -> canonical key
+  var erpNameByCode = {};
+  for(var m0 = 0; m0 < state.mutasiData.length; m0++){
+    var mr0 = state.mutasiData[m0];
+    var gM0 = normKSMutGudang(mr0.gudang);
+    if(gdgF !== "all" && gM0 !== gdgF) continue;
+    var kCode = normItemKeyForKSMut(mr0.kodeBarang);
+    var kName = normItemKeyForKSMut(mr0.namaBarang);
+    if(kCode && !erpNameByCode[kCode]) erpNameByCode[kCode] = mr0.namaBarang || mr0.kodeBarang;
+    var canonM = kName || kCode;
+    if(!canonM) continue;
+    if(yNum && mr0.tahun && mr0.tahun > yNum) continue;
+    if(!mutByItem[canonM]) mutByItem[canonM] = [];
+    mutByItem[canonM].push(mr0);
+    if(!itemLabels[canonM]) itemLabels[canonM] = (mr0.namaBarang || mr0.kodeBarang) + (mr0.kodeBarang && mr0.kodeBarang !== mr0.namaBarang ? (" [" + mr0.kodeBarang + "]") : "");
+  }
+
+  for(var k0 = 0; k0 < state.kartuStockTxData.length; k0++){
+    var tx = state.kartuStockTxData[k0];
+    var gK0 = normKSMutGudang(tx.gudang);
+    if(gdgF !== "all" && gK0 !== gdgF) continue;
+    if(yNum && tx.tahun && tx.tahun > yNum) continue;
+
+    var mappedCode = state.ksMap[tx.normKey] || "";
+    if(mappedCode === "__NONERP__") continue;
+    var conv = state.ksConv[tx.normKey] !== undefined ? Number(state.ksConv[tx.normKey]) : 1;
+    if(!isFinite(conv) || conv <= 0) conv = 1;
+
+    var canonK = tx.normKey;
+    if(mappedCode){
+      var mcU = normItemKeyForKSMut(mappedCode);
+      if(erpNameByCode[mcU]) canonK = normItemKeyForKSMut(erpNameByCode[mcU]);
+      else if(mutByItem[mcU]) canonK = mcU;
+    }
+    if(!ksByItem[canonK]) ksByItem[canonK] = [];
+    ksByItem[canonK].push({
+      rowNum: tx.rowNum,
+      tanggal: tx.tanggal,
+      tahun: tx.tahun,
+      bulan: tx.bulan,
+      noBukti: tx.noBukti,
+      keterangan: tx.keterangan,
+      satuan: tx.satuan,
+      namaBarang: tx.namaBarang,
+      gudang: gK0,
+      qtyIn: tx.qtyIn * conv,
+      qtyOut: tx.qtyOut * conv,
+      isSaldoAwal: tx.isSaldoAwal,
+      isPenghapusan: tx.isPenghapusan
+    });
+    if(!itemLabels[canonK]) itemLabels[canonK] = tx.namaBarang;
+  }
+
+  return { ksByItem: ksByItem, mutByItem: mutByItem, itemLabels: itemLabels };
+}
+
+function populateKSMutItemDropdown(){
+  var sel = document.getElementById("ksmut-item");
+  if(!sel) return;
+  var prev = sel.value;
+  var yv = document.getElementById("ksmut-year") ? document.getElementById("ksmut-year").value : "all";
+  var gdgF = document.getElementById("ksmut-gdg") ? document.getElementById("ksmut-gdg").value : "CRP";
+
+  var bk = buildKSMutBuckets(yv, gdgF);
+  var keySet = {};
+  Object.keys(bk.ksByItem).forEach(function(k){ keySet[k] = 1; });
+  Object.keys(bk.mutByItem).forEach(function(k){ keySet[k] = 1; });
+
+  // Sort: items that exist in BOTH KS & Mutasi first, then KS only, then Mutasi only
+  _ksmutAllItemOptions = Object.keys(keySet).map(function(k){
+    var cKS = (bk.ksByItem[k] || []).length;
+    var cMut = (bk.mutByItem[k] || []).length;
+    var prio = (cKS > 0 && cMut > 0) ? 0 : (cKS > 0 ? 1 : 2);
+    return {
+      key: k,
+      label: bk.itemLabels[k] || k,
+      cKS: cKS,
+      cMut: cMut,
+      prio: prio
+    };
+  }).sort(function(a, b){
+    if(a.prio !== b.prio) return a.prio - b.prio;
+    return a.label.localeCompare(b.label, "id-ID");
+  });
+
+  renderKSMutItemDropdownOptions(prev);
+}
+window.populateKSMutItemDropdown = populateKSMutItemDropdown;
+
+function renderKSMutItemDropdownOptions(preferredVal){
+  var sel = document.getElementById("ksmut-item");
+  if(!sel) return;
+  var q = (document.getElementById("ksmut-item-search") ? document.getElementById("ksmut-item-search").value : "").toLowerCase().trim();
+  var list = _ksmutAllItemOptions.filter(function(o){
+    if(!q) return true;
+    return o.label.toLowerCase().indexOf(q) >= 0 || o.key.toLowerCase().indexOf(q) >= 0;
+  });
+
+  var h = '<option value="all">Semua Barang (Maks 25 Item / 800 Baris)</option>';
+  for(var i = 0; i < list.length; i++){
+    var o = list[i];
+    var tag = " (KS:" + o.cKS + " | Mut:" + o.cMut + ")";
+    h += '<option value="' + escAttr(o.key) + '">' + escHtml(o.label + tag) + '</option>';
+  }
+  sel.innerHTML = h;
+
+  if(preferredVal && preferredVal !== "all" && list.some(function(x){ return x.key === preferredVal; })){
+    sel.value = preferredVal;
+  } else if(list.length > 0){
+    // v66 performance optimization: default to first selected item (not "all")
+    sel.value = list[0].key;
+  } else {
+    sel.value = "all";
+  }
+}
+
+window.filterKSMutItemDropdown = function(){
+  var sel = document.getElementById("ksmut-item");
+  var prev = sel ? sel.value : "";
+  renderKSMutItemDropdownOptions(prev);
+  renderKroscekKSVsMutasi();
+};
+
+function computeKroscekKSVsMutasiForSingleItem(itemKey, itemLabel, ksList, mutList, yv, mr){
+  var yNum = (yv && yv !== "all") ? parseInt(yv, 10) : 0;
+
+  // 1. Sort KS chronologically and compute continuous running balance (with v66 PENGHAPUSAN STOK fix)
+  var ksSorted = (ksList || []).slice().sort(function(a, b){
+    if(a.isSaldoAwal !== b.isSaldoAwal) return a.isSaldoAwal ? -1 : 1;
+    var da = a.tanggal || "", db = b.tanggal || "";
+    if(da !== db) return da < db ? -1 : 1;
+    return (a.rowNum || 0) - (b.rowNum || 0);
+  });
+
+  var curKS = 0;
+  var ksWithBal = [];
+  for(var i = 0; i < ksSorted.length; i++){
+    var hk = ksSorted[i];
+    if(hk.isSaldoAwal){
+      curKS = (hk.qtyIn || 0) - (hk.qtyOut || 0);
+    } else {
+      // v66 Gotcha fix: PENGHAPUSAN STOK appearing before STOK AWAL initializes curKS so qtyEnd stays continuous
+      if(hk.isPenghapusan && curKS === 0 && (hk.qtyOut || 0) > 0){
+        curKS = hk.qtyOut;
+      }
+      curKS += (hk.qtyIn || 0) - (hk.qtyOut || 0);
+    }
+    var inP = (!yNum || !hk.tahun || hk.tahun === yNum) && (mr.isAll || hk.isSaldoAwal || inMonthRange(hk.bulan, mr));
+    if(inP){
+      ksWithBal.push({
+        tanggal: hk.tanggal,
+        noBukti: hk.noBukti,
+        buktiNorm: normBuktiForKSMut(hk.noBukti),
+        keterangan: hk.keterangan,
+        qtyIn: hk.qtyIn || 0,
+        qtyOut: hk.qtyOut || 0,
+        saldo: curKS,
+        isSA: hk.isSaldoAwal,
+        matched: false
+      });
+    }
+  }
+
+  // 2. Sort Mutasi ERP chronologically and compute continuous running balance
+  var mutSorted = (mutList || []).slice().sort(function(a, b){
+    var saA = isMutasiSaldoAwalRow(a), saB = isMutasiSaldoAwalRow(b);
+    if(saA !== saB) return saA ? -1 : 1;
+    var da = a.tanggal || "", db = b.tanggal || "";
+    if(da !== db) return da < db ? -1 : 1;
+    return (a.rowNum || 0) - (b.rowNum || 0);
+  });
+
+  var curMut = 0;
+  var mutWithBal = [];
+  for(var j = 0; j < mutSorted.length; j++){
+    var hm = mutSorted[j];
+    var isSAM = isMutasiSaldoAwalRow(hm);
+    var mIn = isSAM ? (parseNum(hm.qtyAwal) || parseNum(hm.qtyIn)) : Math.abs(parseNum(hm.qtyIn));
+    var mOut = isSAM ? 0 : Math.abs(parseNum(hm.qtyOut));
+    if(isSAM){
+      curMut = mIn;
+    } else {
+      curMut += mIn - mOut;
+    }
+    var inPM = (!yNum || !hm.tahun || hm.tahun === yNum) && (mr.isAll || isSAM || inMonthRange(hm.bulan, mr));
+    if(inPM){
+      mutWithBal.push({
+        tanggal: hm.tanggal,
+        noBukti: hm.noBukti || (isSAM ? "SALDO AWAL" : "-"),
+        buktiNorm: isSAM ? "SALDOAWAL" : normBuktiForKSMut(hm.noBukti),
+        keterangan: hm.keterangan || hm.jenis || "",
+        qtyIn: mIn,
+        qtyOut: mOut,
+        saldo: curMut,
+        isSA: isSAM,
+        matched: false
+      });
+    }
+  }
+
+  // 3. Index Mutasi by normalized No. Bukti for O(1) pairing
+  var mutByBukti = {};
+  for(var m1 = 0; m1 < mutWithBal.length; m1++){
+    var mb = mutWithBal[m1];
+    var bkKey = mb.isSA ? "__SA__" : mb.buktiNorm;
+    if(!bkKey) continue;
+    if(!mutByBukti[bkKey]) mutByBukti[bkKey] = [];
+    mutByBukti[bkKey].push(m1);
+  }
+
+  var pairedRows = [];
+  // Pass 1: Match KS rows against Mutasi by SALDO AWAL or exact No. Bukti
+  for(var k1 = 0; k1 < ksWithBal.length; k1++){
+    var kr = ksWithBal[k1];
+    var lookupK = kr.isSA ? "__SA__" : kr.buktiNorm;
+    var candIdxList = mutByBukti[lookupK] || [];
+    var matchedM = null;
+    for(var c1 = 0; c1 < candIdxList.length; c1++){
+      var cand = mutWithBal[candIdxList[c1]];
+      if(!cand.matched){
+        cand.matched = true;
+        kr.matched = true;
+        matchedM = cand;
+        break;
+      }
+    }
+    if(matchedM){
+      var dq = (kr.qtyIn - kr.qtyOut) - (matchedM.qtyIn - matchedM.qtyOut);
+      var ds = kr.saldo - matchedM.saldo;
+      var st = (Math.abs(dq) <= 0.01) ? "ok" : "diff";
+      pairedRows.push({
+        sortDate: kr.tanggal || matchedM.tanggal || "",
+        isSA: kr.isSA || matchedM.isSA,
+        ks: kr,
+        mut: matchedM,
+        diffQty: dq,
+        diffSaldo: ds,
+        status: st
+      });
+    }
+  }
+
+  // Pass 2: Fallback match unmatched KS vs unmatched Mutasi by same Date + same In/Out Qty
+  for(var k2 = 0; k2 < ksWithBal.length; k2++){
+    var kr2 = ksWithBal[k2];
+    if(kr2.matched) continue;
+    var foundM2 = null;
+    for(var m2 = 0; m2 < mutWithBal.length; m2++){
+      var mr2 = mutWithBal[m2];
+      if(mr2.matched) continue;
+      if(kr2.tanggal && mr2.tanggal === kr2.tanggal &&
+         Math.abs(kr2.qtyIn - mr2.qtyIn) <= 0.01 &&
+         Math.abs(kr2.qtyOut - mr2.qtyOut) <= 0.01){
+        mr2.matched = true;
+        kr2.matched = true;
+        foundM2 = mr2;
+        break;
+      }
+    }
+    if(foundM2){
+      var dq2 = (kr2.qtyIn - kr2.qtyOut) - (foundM2.qtyIn - foundM2.qtyOut);
+      var ds2 = kr2.saldo - foundM2.saldo;
+      pairedRows.push({
+        sortDate: kr2.tanggal || foundM2.tanggal || "",
+        isSA: kr2.isSA || foundM2.isSA,
+        ks: kr2,
+        mut: foundM2,
+        diffQty: dq2,
+        diffSaldo: ds2,
+        status: (Math.abs(dq2) <= 0.01) ? "ok" : "diff"
+      });
+    } else {
+      pairedRows.push({
+        sortDate: kr2.tanggal || "",
+        isSA: kr2.isSA,
+        ks: kr2,
+        mut: null,
+        diffQty: kr2.qtyIn - kr2.qtyOut,
+        diffSaldo: kr2.saldo,
+        status: "only_ks"
+      });
+    }
+  }
+
+  // Pass 3: Remaining unmatched Mutasi rows
+  for(var m3 = 0; m3 < mutWithBal.length; m3++){
+    var mr3 = mutWithBal[m3];
+    if(mr3.matched) continue;
+    pairedRows.push({
+      sortDate: mr3.tanggal || "",
+      isSA: mr3.isSA,
+      ks: null,
+      mut: mr3,
+      diffQty: -(mr3.qtyIn - mr3.qtyOut),
+      diffSaldo: -mr3.saldo,
+      status: "only_mut"
+    });
+  }
+
+  pairedRows.sort(function(a, b){
+    if(a.isSA !== b.isSA) return a.isSA ? -1 : 1;
+    if(a.sortDate !== b.sortDate) return a.sortDate < b.sortDate ? -1 : 1;
+    return 0;
+  });
+
+  // Recalculate running saldo sequentially in final display order so intra-day ordering
+  // differences (e.g. In before Out on the same date) never create misleading running balances
+  var dispKS = 0, dispMut = 0;
+  var hasAnyKS = false, hasAnyMut = false;
+  for(var d0 = 0; d0 < pairedRows.length; d0++){
+    var pr0 = pairedRows[d0];
+    if(pr0.ks){
+      hasAnyKS = true;
+      if(pr0.ks.isSA) dispKS = (pr0.ks.qtyIn || 0) - (pr0.ks.qtyOut || 0);
+      else dispKS += (pr0.ks.qtyIn || 0) - (pr0.ks.qtyOut || 0);
+      pr0.ks.saldo = dispKS;
+    }
+    if(pr0.mut){
+      hasAnyMut = true;
+      if(pr0.mut.isSA) dispMut = (pr0.mut.qtyIn || 0) - (pr0.mut.qtyOut || 0);
+      else dispMut += (pr0.mut.qtyIn || 0) - (pr0.mut.qtyOut || 0);
+      pr0.mut.saldo = dispMut;
+    }
+    if(pr0.ks && pr0.mut){
+      pr0.diffSaldo = pr0.ks.saldo - pr0.mut.saldo;
+    } else if(pr0.ks){
+      pr0.diffSaldo = pr0.ks.saldo - dispMut;
+    } else if(pr0.mut){
+      pr0.diffSaldo = dispKS - pr0.mut.saldo;
+    }
+  }
+
+  var endKS = hasAnyKS ? dispKS : 0;
+  var endMut = hasAnyMut ? dispMut : 0;
+  var totKSIn = 0, totKSOut = 0, totMutIn = 0, totMutOut = 0, cntDiff = 0, cntOnlyKS = 0, cntOnlyMut = 0, cntOk = 0;
+  for(var p = 0; p < pairedRows.length; p++){
+    var pr = pairedRows[p];
+    if(pr.ks){ totKSIn += pr.ks.qtyIn; totKSOut += pr.ks.qtyOut; }
+    if(pr.mut){ totMutIn += pr.mut.qtyIn; totMutOut += pr.mut.qtyOut; }
+    if(pr.status === "ok") cntOk++;
+    else if(pr.status === "diff") cntDiff++;
+    else if(pr.status === "only_ks") cntOnlyKS++;
+    else if(pr.status === "only_mut") cntOnlyMut++;
+  }
+
+  return {
+    itemKey: itemKey,
+    itemLabel: itemLabel,
+    rows: pairedRows,
+    endKS: endKS,
+    endMut: endMut,
+    endDiff: endKS - endMut,
+    totKSIn: totKSIn,
+    totKSOut: totKSOut,
+    totMutIn: totMutIn,
+    totMutOut: totMutOut,
+    cntOk: cntOk,
+    cntDiff: cntDiff,
+    cntOnlyKS: cntOnlyKS,
+    cntOnlyMut: cntOnlyMut
+  };
+}
+
+function computeKroscekKSVsMutasiData(){
+  var yv = document.getElementById("ksmut-year") ? document.getElementById("ksmut-year").value : "all";
+  var mr = getMonthRange("ksmut");
+  var gdgF = document.getElementById("ksmut-gdg") ? document.getElementById("ksmut-gdg").value : "CRP";
+  var itemF = document.getElementById("ksmut-item") ? document.getElementById("ksmut-item").value : "all";
+  var stF = document.getElementById("ksmut-status") ? document.getElementById("ksmut-status").value : "all";
+  var sq = (document.getElementById("ksmut-search") ? document.getElementById("ksmut-search").value : "").toLowerCase().trim();
+
+  var bk = buildKSMutBuckets(yv, gdgF);
+  var keysToRun = [];
+  if(itemF && itemF !== "all"){
+    keysToRun = [itemF];
+  } else {
+    var allK = {};
+    Object.keys(bk.ksByItem).forEach(function(k){ allK[k] = 1; });
+    Object.keys(bk.mutByItem).forEach(function(k){ allK[k] = 1; });
+    keysToRun = Object.keys(allK).sort(function(a, b){
+      var hasBothA = (bk.ksByItem[a] && bk.mutByItem[a]) ? 0 : 1;
+      var hasBothB = (bk.ksByItem[b] && bk.mutByItem[b]) ? 0 : 1;
+      if(hasBothA !== hasBothB) return hasBothA - hasBothB;
+      return (bk.itemLabels[a] || a).localeCompare(bk.itemLabels[b] || b, "id-ID");
+    });
+  }
+
+  var MAX_BLOCKS = (itemF === "all") ? 25 : 1;
+  var MAX_ROWS = (itemF === "all") ? 800 : 10000;
+  var blocks = [];
+  var totalRowsRendered = 0;
+  var truncated = false;
+
+  for(var i = 0; i < keysToRun.length; i++){
+    if(blocks.length >= MAX_BLOCKS || totalRowsRendered >= MAX_ROWS){ truncated = true; break; }
+    var k = keysToRun[i];
+    var single = computeKroscekKSVsMutasiForSingleItem(k, bk.itemLabels[k] || k, bk.ksByItem[k] || [], bk.mutByItem[k] || [], yv, mr);
+    var filtRows = single.rows.filter(function(r){
+      if(stF === "diff_all" && r.status === "ok") return false;
+      if(stF === "diff" && r.status !== "diff") return false;
+      if(stF === "only_ks" && r.status !== "only_ks") return false;
+      if(stF === "only_mut" && r.status !== "only_mut") return false;
+      if(stF === "ok" && r.status !== "ok") return false;
+      if(sq){
+        var hay = [
+          r.ks ? r.ks.noBukti : "",
+          r.ks ? r.ks.keterangan : "",
+          r.mut ? r.mut.noBukti : "",
+          r.mut ? r.mut.keterangan : "",
+          single.itemLabel
+        ].join(" ").toLowerCase();
+        if(hay.indexOf(sq) < 0) return false;
+      }
+      return true;
+    });
+    if(filtRows.length === 0 && itemF === "all") continue;
+    single.filteredRows = filtRows;
+    blocks.push(single);
+    totalRowsRendered += filtRows.length;
+  }
+
+  return { blocks: blocks, totalRows: totalRowsRendered, truncated: truncated, totalAvailableItems: keysToRun.length, yv: yv, mr: mr, gdgF: gdgF };
+}
+
+function renderKroscekKSVsMutasi(){
+  var tbl = document.getElementById("ksmut-main-tbl");
+  var bdg = document.getElementById("ksmut-badge");
+  var foot = document.getElementById("ksmut-foot");
+  if(!tbl) return;
+
+  if(state.kartuStockTxData.length === 0){
+    tbl.innerHTML = '<tbody><tr><td class="empty"><h4>Belum Ada Data Transaksi Kartu Stock</h4>Unggah file Excel Kartu Stock yang berisi sheet transaksi mutasi (contoh: <code>ICM - KARTU STOCK- FG CTG.xlsx</code> sheet <strong>FG CTG - Mutasi</strong>) di <strong>Modul 1 → 9. Kartu Stock</strong> untuk menjalankan kroscek Side-by-Side vs Mutasi ERP.<div style="margin-top:12px;"><button class="btn btn-primary" onclick="triggerUpload(\'ks\',\'excel\')">Upload Kartu Stock (.xlsx)</button></div></td></tr></tbody>';
+    if(bdg) bdg.textContent = "Menunggu upload KS";
+    if(foot) foot.innerHTML = "";
+    return;
+  }
+
+  var res = computeKroscekKSVsMutasiData();
+  if(bdg) bdg.textContent = fmtNum(res.blocks.length, 0) + " barang • " + fmtNum(res.totalRows, 0) + " baris";
+
+  var h = '<thead>' +
+    '<tr class="ksmut-top">' +
+      '<th colspan="6" class="ks-hd">KARTU STOCK GUDANG (EXCEL)</th>' +
+      '<th colspan="6" class="mut-hd">MUTASI PERSEDIAAN ERP (SISTEM)</th>' +
+      '<th colspan="3" class="cmp-hd">KROSCEK &amp; SELISIH</th>' +
+    '</tr>' +
+    '<tr class="ksmut-sub">' +
+      '<th>Tanggal</th><th>No. Bukti KS</th><th>Keterangan KS</th><th class="num">In (KS)</th><th class="num">Out (KS)</th><th class="num">Saldo KS</th>' +
+      '<th class="ksmut-sep">Tanggal</th><th>No. Bukti ERP</th><th>Keterangan ERP</th><th class="num">In (ERP)</th><th class="num">Out (ERP)</th><th class="num">Saldo ERP</th>' +
+      '<th class="ksmut-sep num">Selisih Qty</th><th class="num">Selisih Saldo</th><th class="ctr">Status</th>' +
+    '</tr></thead><tbody>';
+
+  if(res.blocks.length === 0){
+    h += '<tr><td colspan="15" class="empty">Tidak ada transaksi yang cocok dengan filter saat ini.</td></tr>';
+  } else {
+    for(var b = 0; b < res.blocks.length; b++){
+      var blk = res.blocks[b];
+      var endBadge = Math.abs(blk.endDiff) <= 0.01
+        ? '<span class="badge b-green">✓ Saldo Akhir Cocok (' + fmtNum(blk.endKS, 0) + ')</span>'
+        : '<span class="badge b-red">✗ Selisih Saldo Akhir: ' + fmtNum(blk.endDiff, 0) + ' (KS ' + fmtNum(blk.endKS, 0) + ' vs ERP ' + fmtNum(blk.endMut, 0) + ')</span>';
+
+      h += '<tr class="ksmut-item-hd"><td colspan="15">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+          '<span>' + escHtml(blk.itemLabel) + ' <span style="font-weight:500;color:#475569;">(' + fmtNum(blk.filteredRows.length, 0) + ' baris)</span></span>' +
+          '<span>' + endBadge + '</span>' +
+        '</div></td></tr>';
+
+      for(var r = 0; r < blk.filteredRows.length; r++){
+        var rw = blk.filteredRows[r];
+        var trCls = rw.isSA ? "ksmut-sa" : (rw.status === "ok" ? "ksmut-ok" : (rw.status === "diff" ? "ksmut-diff" : (rw.status === "only_ks" ? "ksmut-only-ks" : "ksmut-only-mut")));
+        var stBadge = rw.status === "ok" ? '<span class="badge b-green">✓ Cocok</span>'
+                    : (rw.status === "diff" ? '<span class="badge b-red">✗ Selisih Qty</span>'
+                    : (rw.status === "only_ks" ? '<span class="badge b-amber">Hanya di KS</span>'
+                    : '<span class="badge b-blue">Hanya di Mutasi</span>'));
+        var dqCls = Math.abs(rw.diffQty) > 0.01 ? "ksmut-err-cell" : "ksmut-ok-cell";
+        var dsCls = (rw.ks && rw.mut && Math.abs(rw.diffSaldo) > 0.01) ? "ksmut-err-cell" : "";
+
+        h += '<tr class="' + trCls + '">' +
+          '<td class="mono">' + (rw.ks ? escHtml(rw.ks.tanggal || "-") : "-") + '</td>' +
+          '<td class="mono">' + (rw.ks ? escHtml(rw.ks.noBukti) : "-") + '</td>' +
+          '<td style="max-width:190px;overflow:hidden;text-overflow:ellipsis;" title="' + escAttr(rw.ks ? rw.ks.keterangan : "") + '">' + (rw.ks ? escHtml(rw.ks.keterangan || "-") : "-") + '</td>' +
+          '<td class="num">' + (rw.ks && rw.ks.qtyIn ? fmtNum(rw.ks.qtyIn, 0) : "-") + '</td>' +
+          '<td class="num">' + (rw.ks && rw.ks.qtyOut ? fmtNum(rw.ks.qtyOut, 0) : "-") + '</td>' +
+          '<td class="num"><strong>' + (rw.ks ? fmtNum(rw.ks.saldo, 0) : "-") + '</strong></td>' +
+          '<td class="ksmut-sep mono">' + (rw.mut ? escHtml(rw.mut.tanggal || "-") : "-") + '</td>' +
+          '<td class="mono">' + (rw.mut ? escHtml(rw.mut.noBukti) : "-") + '</td>' +
+          '<td style="max-width:190px;overflow:hidden;text-overflow:ellipsis;" title="' + escAttr(rw.mut ? rw.mut.keterangan : "") + '">' + (rw.mut ? escHtml(rw.mut.keterangan || "-") : "-") + '</td>' +
+          '<td class="num">' + (rw.mut && rw.mut.qtyIn ? fmtNum(rw.mut.qtyIn, 0) : "-") + '</td>' +
+          '<td class="num">' + (rw.mut && rw.mut.qtyOut ? fmtNum(rw.mut.qtyOut, 0) : "-") + '</td>' +
+          '<td class="num"><strong>' + (rw.mut ? fmtNum(rw.mut.saldo, 0) : "-") + '</strong></td>' +
+          '<td class="ksmut-sep num ' + dqCls + '">' + (Math.abs(rw.diffQty) > 0.01 ? fmtNum(rw.diffQty, 0) : "0") + '</td>' +
+          '<td class="num ' + dsCls + '">' + (rw.ks && rw.mut ? fmtNum(rw.diffSaldo, 0) : "-") + '</td>' +
+          '<td class="ctr">' + stBadge + '</td>' +
+        '</tr>';
+      }
+
+      h += '<tr class="ksmut-tot">' +
+        '<td colspan="3">TOTAL / SALDO AKHIR: ' + escHtml(blk.itemLabel) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totKSIn, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totKSOut, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endKS, 0) + '</td>' +
+        '<td colspan="3" class="ksmut-sep">Cocok: ' + blk.cntOk + ' | Selisih: ' + blk.cntDiff + ' | KS saja: ' + blk.cntOnlyKS + ' | ERP saja: ' + blk.cntOnlyMut + '</td>' +
+        '<td class="num">' + fmtNum(blk.totMutIn, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totMutOut, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endMut, 0) + '</td>' +
+        '<td class="ksmut-sep num">' + fmtNum((blk.totKSIn - blk.totKSOut) - (blk.totMutIn - blk.totMutOut), 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endDiff, 0) + '</td>' +
+        '<td class="ctr">' + (Math.abs(blk.endDiff) <= 0.01 ? "OK" : "SELISIH") + '</td>' +
+      '</tr>';
+    }
+  }
+  h += '</tbody>';
+  tbl.innerHTML = h;
+
+  if(foot){
+    var note = res.truncated
+      ? ('Menampilkan maks 25 barang / 800 baris dari ' + fmtNum(res.totalAvailableItems, 0) + ' barang agar browser tetap ringan. Pilih 1 barang spesifik pada dropdown <strong>Barang</strong> untuk melihat rincian penuh.')
+      : ('Total ' + fmtNum(res.blocks.length, 0) + ' barang • ' + fmtNum(res.totalRows, 0) + ' baris transaksi dibandingkan.');
+    foot.innerHTML = '<span>' + note + '</span>';
+  }
+}
+window.renderKroscekKSVsMutasi = renderKroscekKSVsMutasi;
+
+window.exportKroscekKSVsMutasiExcel = function(){
+  if(state.kartuStockTxData.length === 0){ showToast("Belum ada data transaksi Kartu Stock untuk diexport.", "err"); return; }
+  var res = computeKroscekKSVsMutasiData();
+  if(res.blocks.length === 0){ showToast("Tidak ada baris yang cocok untuk diexport.", "err"); return; }
+  var h = '<table><tr>' +
+    '<th class="hd">Barang</th><th class="hd">Tgl KS</th><th class="hd">No. Bukti KS</th><th class="hd">Ket KS</th><th class="hd">In KS</th><th class="hd">Out KS</th><th class="hd">Saldo KS</th>' +
+    '<th class="hd">Tgl ERP</th><th class="hd">No. Bukti ERP</th><th class="hd">Ket ERP</th><th class="hd">In ERP</th><th class="hd">Out ERP</th><th class="hd">Saldo ERP</th>' +
+    '<th class="hd">Selisih Qty</th><th class="hd">Selisih Saldo</th><th class="hd">Status</th></tr>';
+  for(var b = 0; b < res.blocks.length; b++){
+    var blk = res.blocks[b];
+    for(var r = 0; r < blk.filteredRows.length; r++){
+      var rw = blk.filteredRows[r];
+      var cls = rw.status === "ok" ? "ok" : (rw.status === "diff" ? "err" : "warn");
+      var stLbl = rw.status === "ok" ? "Cocok" : (rw.status === "diff" ? "Selisih Qty" : (rw.status === "only_ks" ? "Hanya di KS" : "Hanya di Mutasi"));
+      h += '<tr><td>' + escHtml(blk.itemLabel) + '</td>' +
+        '<td>' + (rw.ks ? escHtml(rw.ks.tanggal) : "") + '</td><td>' + (rw.ks ? escHtml(rw.ks.noBukti) : "") + '</td><td>' + (rw.ks ? escHtml(rw.ks.keterangan) : "") + '</td>' +
+        '<td class="n">' + (rw.ks ? rw.ks.qtyIn : 0) + '</td><td class="n">' + (rw.ks ? rw.ks.qtyOut : 0) + '</td><td class="n">' + (rw.ks ? rw.ks.saldo : 0) + '</td>' +
+        '<td>' + (rw.mut ? escHtml(rw.mut.tanggal) : "") + '</td><td>' + (rw.mut ? escHtml(rw.mut.noBukti) : "") + '</td><td>' + (rw.mut ? escHtml(rw.mut.keterangan) : "") + '</td>' +
+        '<td class="n">' + (rw.mut ? rw.mut.qtyIn : 0) + '</td><td class="n">' + (rw.mut ? rw.mut.qtyOut : 0) + '</td><td class="n">' + (rw.mut ? rw.mut.saldo : 0) + '</td>' +
+        '<td class="n ' + cls + '">' + rw.diffQty + '</td><td class="n ' + cls + '">' + (rw.ks && rw.mut ? rw.diffSaldo : 0) + '</td><td class="' + cls + '">' + stLbl + '</td></tr>';
+    }
+  }
+  h += '</table>';
+  downloadStyledXls("Kroscek_KS_vs_Mutasi_ICM", "Kroscek KS vs Mutasi", h);
+};
+
+
+/* ==================== MODUL STOCK OPNAME: PARSER, ENGINE 3-ARAH, SUBMENU DETAIL KROSCEK & EXPORT ==================== */
+var _sodetAllItemOptions = [];
+
+window.switchSOTab = function(tab){
+  var prev = getCurrentNavSnapshot();
+  state.soTab = tab || "rekap";
+  if(state.activeMod === "so") pushNavHistory(prev);
+  var tRekap = document.getElementById("sotab-rekap");
+  var tDet   = document.getElementById("sotab-detail");
+  if(tRekap) tRekap.classList.toggle("active", state.soTab === "rekap");
+  if(tDet)   tDet.classList.toggle("active",   state.soTab === "detail");
+  var vRekap = document.getElementById("so-view-rekap");
+  var vDet   = document.getElementById("so-view-detail");
+  if(vRekap) vRekap.style.display = (state.soTab === "rekap")  ? "block" : "none";
+  if(vDet)   vDet.style.display   = (state.soTab === "detail") ? "block" : "none";
+  if(state.soTab === "rekap"){
+    populateSOFilterDropdowns();
+    renderStockOpname();
+  } else {
+    populateSOFilterDropdowns();
+    populateSODetailItemDropdown();
+    renderSODetailKroscek();
+  }
+};
+
+window.syncSOCutoff = function(fromTab){
+  var el1 = document.getElementById("so-cutoff");
+  var el2 = document.getElementById("sodet-cutoff");
+  if(!el1 || !el2) return;
+  if(fromTab === "rekap") el2.value = el1.value;
+  else el1.value = el2.value;
+};
+
+window.syncSOGudang = function(fromTab){
+  var el1 = document.getElementById("so-gdg");
+  var el2 = document.getElementById("sodet-gdg");
+  if(!el1 || !el2) return;
+  if(fromTab === "rekap") el2.value = el1.value;
+  else el1.value = el2.value;
+};
+
+function parseStockOpnameRows(rows, fileName){
+  var detectedDate = "";
+  var detectedGdg = "CRP";
+  var fnU = String(fileName || "").toUpperCase();
+  if(fnU.indexOf("PRK") >= 0 || fnU.indexOf("PROKLAMASI") >= 0) detectedGdg = "PRK";
+  else if(fnU.indexOf("SND") >= 0 || fnU.indexOf("SINDUR") >= 0) detectedGdg = "SND";
+
+  var monMap = { JAN:"01", FEB:"02", MAR:"03", APR:"04", MEI:"05", MAY:"05", JUN:"06", JUL:"07", AGU:"08", AGT:"08", AUG:"08", SEP:"09", OKT:"10", OCT:"10", NOV:"11", DES:"12", DEC:"12" };
+  for(var t = 0; t < Math.min(12, rows.length); t++){
+    var line = (rows[t] || []).map(function(x){ return String(x || ""); }).join(" ");
+    var lineU = line.toUpperCase();
+    if(lineU.indexOf("CIRARAP") >= 0 || lineU.indexOf("CRP") >= 0) detectedGdg = "CRP";
+    else if(lineU.indexOf("PROKLAMASI") >= 0 || lineU.indexOf("PRK") >= 0) detectedGdg = "PRK";
+    if(!detectedDate){
+      var dm = lineU.match(/(\d{1,2})\s+(JAN|FEB|MAR|APR|MEI|MAY|JUN|JUL|AGU|AGT|AUG|SEP|OKT|OCT|NOV|DES|DEC)[A-Z]*\s+(20\d{2})/);
+      if(dm){
+        detectedDate = dm[3] + "-" + monMap[dm[2].slice(0,3)] + "-" + (dm[1].length === 1 ? "0" + dm[1] : dm[1]);
+      }
+    }
+  }
+
+  var hdrIdx = -1;
+  var cm = { no:-1, kat:-1, sat:-1, nama:-1, qtySis:-1, qtySO:-1, selisih:-1, dus:-1, status:-1, batch:-1, rak:-1, rincian:-1, ket:-1 };
+  for(var i = 0; i < Math.min(35, rows.length); i++){
+    var r = rows[i];
+    if(!r || r.length < 5) continue;
+    var tmp = {};
+    var score = 0;
+    for(var c = 0; c < r.length; c++){
+      var h = String(r[c] || "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+      if(!h) continue;
+      if(h === "no" || h === "no."){ tmp.no = c; score += 1; }
+      else if(h === "kategori" || h === "category"){ tmp.kat = c; score += 2; }
+      else if(h === "satuan" || h === "sat"){ tmp.sat = c; score += 1; }
+      else if(h === "nama barang" || h.indexOf("nama barang") >= 0 || h === "nama item"){ tmp.nama = c; score += 3; }
+      else if(h.indexOf("qty sistem") >= 0 || h === "sistem" || h === "saldo sistem"){ tmp.qtySis = c; score += 3; }
+      else if(h.indexOf("hasil so") >= 0 || h === "qty so" || h === "so" || h === "fisik"){ tmp.qtySO = c; score += 3; }
+      else if(h.indexOf("selisih") >= 0){ tmp.selisih = c; score += 2; }
+      else if(h.indexOf("konversi") >= 0 || h.indexOf("dus") >= 0){ tmp.dus = c; }
+      else if(h.indexOf("status") >= 0){ tmp.status = c; }
+      else if(h.indexOf("batch") >= 0){ tmp.batch = c; }
+      else if(h.indexOf("lokasi") >= 0 || h.indexOf("rak") >= 0){ tmp.rak = c; }
+      else if(h.indexOf("rincian") >= 0 || h.indexOf("hitungan") >= 0){ tmp.rincian = c; }
+      else if(h.indexOf("keterangan") >= 0){ tmp.ket = c; }
+    }
+    if(score >= 9 && tmp.nama !== undefined && tmp.qtySO !== undefined){
+      hdrIdx = i;
+      cm = Object.assign(cm, tmp);
+      break;
+    }
+  }
+  if(hdrIdx < 0){
+    throw new Error("Header kolom Stock Opname tidak dikenali. Pastikan tersedia kolom NAMA BARANG, QTY SISTEM, dan HASIL SO (PCS).");
+  }
+
+  var out = [];
+  var curKat = "";
+  for(var rIdx = hdrIdx + 1; rIdx < rows.length; rIdx++){
+    var rw = rows[rIdx];
+    if(!rw || rw.length < 4) continue;
+    var cKat  = cm.kat >= 0 ? String(rw[cm.kat] || "").trim() : "";
+    var cNama = cm.nama >= 0 ? String(rw[cm.nama] || "").trim() : "";
+    var cNo   = cm.no >= 0 ? String(rw[cm.no] || "").trim() : "";
+    if(cKat.toUpperCase().indexOf("KATEGORI:") === 0){
+      curKat = cKat.replace(/^KATEGORI:\s*/i, "").trim();
+      continue;
+    }
+    if(!cNama || cNama.toLowerCase().indexOf("grand total") >= 0 || cNama.toLowerCase() === "total") continue;
+    if(!cNo && cNama.indexOf(" Item)") >= 0) continue;
+
+    var qSis = cm.qtySis >= 0 ? parseNum(rw[cm.qtySis]) : 0;
+    var qSO  = cm.qtySO >= 0 ? parseNum(rw[cm.qtySO]) : 0;
+    var qSel = cm.selisih >= 0 ? parseNum(rw[cm.selisih]) : (qSO - qSis);
+    var stRaw = cm.status >= 0 ? String(rw[cm.status] || "").trim() : "";
+    var sat = cm.sat >= 0 ? String(rw[cm.sat] || "").trim() : "";
+    var kat = cKat || curKat || classifyICMItemCategory(cNama, sat, "");
+
+    out.push({
+      rowNum: rIdx + 1,
+      no: cNo || String(out.length + 1),
+      gudang: detectedGdg,
+      kategori: kat,
+      satuan: sat || "-",
+      namaBarang: cNama,
+      normKey: cNama.replace(/\s+/g, " ").trim().toUpperCase(),
+      qtySistemSO: qSis,
+      qtySO: qSO,
+      selisihFile: qSel,
+      statusFile: stRaw || (Math.abs(qSel) < 0.01 ? "Cocok" : (qSel < 0 ? "Kurang" : "Lebih")),
+      batch: cm.batch >= 0 ? String(rw[cm.batch] || "").trim() : "",
+      rak: cm.rak >= 0 ? String(rw[cm.rak] || "").trim() : "",
+      rincian: cm.rincian >= 0 ? String(rw[cm.rincian] || "").trim() : "",
+      keterangan: cm.ket >= 0 ? String(rw[cm.ket] || "").trim() : ""
+    });
+  }
+  if(out.length === 0) throw new Error("Tidak ditemukan baris item Stock Opname yang valid.");
+  return { rows: out, tanggal: detectedDate || "", gudang: detectedGdg };
+}
+
+function populateSOFilterDropdowns(){
+  var katSel = document.getElementById("so-kat");
+  if(katSel){
+    var prev = katSel.value || "all";
+    var kSet = {};
+    for(var i = 0; i < state.soData.length; i++) kSet[state.soData[i].kategori || "(Tanpa Kategori)"] = 1;
+    var list = Object.keys(kSet).sort();
+    var h = '<option value="all">Semua Kategori (' + list.length + ')</option>';
+    for(var j = 0; j < list.length; j++) h += '<option value="' + escAttr(list[j]) + '">' + escHtml(list[j]) + '</option>';
+    katSel.innerHTML = h;
+    if(kSet[prev] || prev === "all") katSel.value = prev;
+  }
+  var cut1 = document.getElementById("so-cutoff");
+  var cut2 = document.getElementById("sodet-cutoff");
+  if(cut1 && !cut1.value && state.soMeta && state.soMeta.tanggal) cut1.value = state.soMeta.tanggal;
+  if(cut2 && !cut2.value && cut1 && cut1.value) cut2.value = cut1.value;
+}
+
+function computeStockOpnameAnalysis(){
+  var cutoff = document.getElementById("so-cutoff") ? (document.getElementById("so-cutoff").value || "") : (state.soMeta.tanggal || "");
+  var gdgF = document.getElementById("so-gdg") ? (document.getElementById("so-gdg").value || "CRP") : "CRP";
+
+  // 1. Pre-aggregate Mutasi ERP up to cut-off date by normalized item name & code
+  var mutSaldoByKey = {};
+  var mutInfoByKey = {};
+  for(var i = 0; i < state.mutasiData.length; i++){
+    var m = state.mutasiData[i];
+    if(gdgF !== "all" && normKSMutGudang(m.gudang) !== gdgF) continue;
+    var isSA = isMutasiSaldoAwalRow(m);
+    if(cutoff && !isSA && m.tanggal && m.tanggal > cutoff) continue;
+    var qNet = isSA ? (parseNum(m.qtyAwal) || parseNum(m.qtyIn)) : (Math.abs(parseNum(m.qtyIn)) - Math.abs(parseNum(m.qtyOut)));
+    var nk = normItemKeyForKSMut(m.namaBarang);
+    var ck = normItemKeyForKSMut(m.kodeBarang);
+    if(nk){
+      mutSaldoByKey[nk] = (mutSaldoByKey[nk] || 0) + qNet;
+      if(!mutInfoByKey[nk]) mutInfoByKey[nk] = { kode: m.kodeBarang || "", nama: m.namaBarang || "" };
+    }
+    if(ck && ck !== nk){
+      mutSaldoByKey[ck] = (mutSaldoByKey[ck] || 0) + qNet;
+      if(!mutInfoByKey[ck]) mutInfoByKey[ck] = { kode: m.kodeBarang || "", nama: m.namaBarang || "" };
+    }
+  }
+
+  // 2. Pre-aggregate Kartu Stock up to cut-off date (chronological with PENGHAPUSAN STOK continuity)
+  var ksSaldoByKey = {};
+  var ksHasKey = {};
+  if(state.kartuStockTxData.length > 0){
+    var ksGrouped = {};
+    for(var j = 0; j < state.kartuStockTxData.length; j++){
+      var tx = state.kartuStockTxData[j];
+      if(gdgF !== "all" && normKSMutGudang(tx.gudang) !== gdgF) continue;
+      if(cutoff && !tx.isSaldoAwal && tx.tanggal && tx.tanggal > cutoff) continue;
+      if(!ksGrouped[tx.normKey]) ksGrouped[tx.normKey] = [];
+      ksGrouped[tx.normKey].push(tx);
+    }
+    Object.keys(ksGrouped).forEach(function(k){
+      var list = ksGrouped[k].sort(function(a,b){
+        if(a.isSaldoAwal !== b.isSaldoAwal) return a.isSaldoAwal ? -1 : 1;
+        var da = a.tanggal || "", db = b.tanggal || "";
+        if(da !== db) return da < db ? -1 : 1;
+        return (a.rowNum || 0) - (b.rowNum || 0);
+      });
+      var bal = 0;
+      for(var idxK = 0; idxK < list.length; idxK++){
+        var hk = list[idxK];
+        if(hk.isSaldoAwal) bal = (hk.qtyIn || 0) - (hk.qtyOut || 0);
+        else {
+          if(hk.isPenghapusan && bal === 0 && (hk.qtyOut || 0) > 0) bal = hk.qtyOut;
+          bal += (hk.qtyIn || 0) - (hk.qtyOut || 0);
+        }
+      }
+      ksSaldoByKey[k] = bal;
+      ksHasKey[k] = true;
+    });
+  } else {
+    for(var j2 = 0; j2 < state.kartuStockData.length; j2++){
+      var ks = state.kartuStockData[j2];
+      if(gdgF !== "all" && normKSMutGudang(ks.gudang) !== gdgF) continue;
+      ksSaldoByKey[ks.normKey] = (ksSaldoByKey[ks.normKey] || 0) + (ks.qtyKS || 0);
+      ksHasKey[ks.normKey] = true;
+    }
+  }
+
+  var rows = [];
+  var catMap = {};
+  var kpi = { total:0, selisih:0, selisihSOMut:0, selisihKSMut:0, kurang:0, lebih:0, netSelisih:0, erpMiss:0, ksMiss:0, realDiff:0, allDiff:0, done:0 };
+
+  for(var idx = 0; idx < state.soData.length; idx++){
+    var s = state.soData[idx];
+    var nk = s.normKey;
+    var hasMut = (mutSaldoByKey[nk] !== undefined);
+    var qtyERP = hasMut ? mutSaldoByKey[nk] : s.qtySistemSO;
+    var hasKS = !!ksHasKey[nk];
+    var qtyKS = hasKS ? ksSaldoByKey[nk] : null;
+
+    var diffERP = s.qtySO - qtyERP;
+    var diffKS = hasKS ? (s.qtySO - qtyKS) : null;
+    var diffKSMut = hasKS ? (qtyKS - qtyERP) : null;
+
+    var eqSO_ERP = Math.abs(diffERP) <= 0.01;
+    var eqSO_KS = hasKS && Math.abs(diffKS) <= 0.01;
+    var eqKS_ERP = hasKS && Math.abs(diffKSMut) <= 0.01;
+
+    var diagCode = "ok";
+    var diagLabel = "✓ Cocok 3-Arah";
+    var diagCls = "b-green";
+
+    if(hasKS){
+      if(eqSO_ERP && eqSO_KS){
+        diagCode = "ok"; diagLabel = "✓ Cocok 3-Arah"; diagCls = "b-green";
+      } else if(eqSO_KS && !eqSO_ERP){
+        diagCode = "erp_miss"; diagLabel = "SO = KS ≠ Mutasi (Cek Input ERP)"; diagCls = "b-amber";
+        kpi.erpMiss++;
+      } else if(eqSO_ERP && !eqSO_KS){
+        diagCode = "ks_miss"; diagLabel = "SO = Mutasi ≠ KS (KS Belum Update)"; diagCls = "b-blue";
+        kpi.ksMiss++;
+      } else if(eqKS_ERP && !eqSO_ERP){
+        diagCode = "real_diff"; diagLabel = "Mutasi = KS ≠ SO (Selisih Fisik Riil)"; diagCls = "b-red";
+        kpi.realDiff++;
+      } else {
+        diagCode = "all_diff"; diagLabel = "Selisih 3-Arah (SO ≠ Mutasi ≠ KS)"; diagCls = "b-red";
+        kpi.allDiff++;
+      }
+    } else {
+      if(eqSO_ERP){
+        diagCode = "ok"; diagLabel = "✓ Cocok (SO = Mutasi)"; diagCls = "b-green";
+      } else {
+        diagCode = "no_ks"; diagLabel = "Selisih SO vs Mutasi (KS Tidak Ada)"; diagCls = "b-red";
+      }
+    }
+
+    var isDiffSOMut = !eqSO_ERP;
+    var isDiffKSMut = hasKS && !eqKS_ERP;
+    var isDiff = isDiffSOMut || isDiffKSMut || (hasKS && !eqSO_KS);
+    var isDone = (state.soRowStatus && state.soRowStatus[nk] === "done");
+
+    kpi.total++;
+    if(isDiffSOMut) kpi.selisihSOMut++;
+    if(isDiffKSMut) kpi.selisihKSMut++;
+    if(isDiff){
+      kpi.selisih++;
+      kpi.netSelisih += diffERP;
+      if(diffERP < -0.01) kpi.kurang++;
+      else if(diffERP > 0.01) kpi.lebih++;
+      if(isDone) kpi.done++;
+    }
+
+    var kat = s.kategori || "(Tanpa Kategori)";
+    if(!catMap[kat]) catMap[kat] = { kat:kat, total:0, selisih:0, qtySO:0, qtyERP:0, qtyKS:0, ksCnt:0, netDiff:0, erpMiss:0, realDiff:0 };
+    var cm0 = catMap[kat];
+    cm0.total++;
+    cm0.qtySO += s.qtySO;
+    cm0.qtyERP += qtyERP;
+    if(hasKS){ cm0.qtyKS += qtyKS; cm0.ksCnt++; }
+    if(isDiff){
+      cm0.selisih++;
+      cm0.netDiff += diffERP;
+      if(diagCode === "erp_miss") cm0.erpMiss++;
+      if(diagCode === "real_diff") cm0.realDiff++;
+    }
+
+    rows.push({
+      no: s.no,
+      kategori: kat,
+      satuan: s.satuan,
+      namaBarang: s.namaBarang,
+      normKey: nk,
+      kodeERP: mutInfoByKey[nk] ? mutInfoByKey[nk].kode : "",
+      qtySistemSO: s.qtySistemSO,
+      qtySO: s.qtySO,
+      qtyERP: qtyERP,
+      hasMut: hasMut,
+      qtyKS: qtyKS,
+      hasKS: hasKS,
+      diffERP: diffERP,
+      diffKS: diffKS,
+      diffKSMut: diffKSMut,
+      selisihFile: s.selisihFile,
+      diagCode: diagCode,
+      diagLabel: diagLabel,
+      diagCls: diagCls,
+      isDiff: isDiff,
+      isDiffSOMut: isDiffSOMut,
+      isDiffKSMut: isDiffKSMut,
+      isDone: isDone,
+      batch: s.batch,
+      rak: s.rak,
+      keterangan: s.keterangan
+    });
+  }
+
+  var cats = Object.keys(catMap).map(function(k){ return catMap[k]; }).sort(function(a,b){ return b.selisih - a.selisih || a.kat.localeCompare(b.kat); });
+  return { rows: rows, cats: cats, kpi: kpi, cutoff: cutoff, gdgF: gdgF };
+}
+
+window.toggleSORowDone = function(nk){
+  state.soRowStatus = state.soRowStatus || {};
+  state.soRowStatus[nk] = (state.soRowStatus[nk] === "done") ? "" : "done";
+  savePersistedPrefs();
+  renderStockOpname();
+};
+
+window.jumpToSODetailItem = function(nk, namaBarang){
+  switchSOTab("detail");
+  var sInp = document.getElementById("sodet-item-search");
+  if(sInp) sInp.value = "";
+  populateSODetailItemDropdown(nk);
+  var sel = document.getElementById("sodet-item");
+  if(sel && sel.value !== nk){
+    // Ensure it is selected even if scope hid it
+    var sc = document.getElementById("sodet-scope");
+    if(sc) sc.value = "any";
+    populateSODetailItemDropdown(nk);
+  }
+  renderSODetailKroscek();
+};
+
+function renderStockOpname(){
+  var kpiEl = document.getElementById("so-kpi-grid");
+  var catCard = document.getElementById("so-cat-card");
+  var catTbl = document.getElementById("so-cat-tbl");
+  var mainTbl = document.getElementById("so-main-tbl");
+  var badgeEl = document.getElementById("so-tbl-badge");
+  var metaEl = document.getElementById("so-meta-badge");
+  var footEl = document.getElementById("so-foot");
+  if(!mainTbl) return;
+
+  if(state.soData.length === 0){
+    if(kpiEl) kpiEl.innerHTML = "";
+    if(catCard) catCard.style.display = "none";
+    mainTbl.innerHTML = '<tbody><tr><td class="empty"><h4>Belum Ada Data Hasil Stock Opname</h4>Unggah file <code>ICM - SO 17DEC26.xlsx</code> (sheet <strong>HASIL_SO</strong> / <strong>REKAP_SELISIH</strong>) untuk membandingkan <strong>QTY Mutasi per Tgl SO</strong>, <strong>Hasil Fisik SO</strong>, dan <strong>Kartu Stock</strong>.<div style="margin-top:12px;"><button class="btn btn-primary" onclick="triggerUpload(\'so\',\'excel\')">Upload Hasil SO (.xlsx)</button></div></td></tr></tbody>';
+    if(badgeEl) badgeEl.textContent = "Menunggu upload SO";
+    if(footEl) footEl.innerHTML = "";
+    setElTxt("cnt-so-rekap", "Upload SO");
+    setElTxt("cnt-so-detail", "0 item");
+    return;
+  }
+
+  var res = computeStockOpnameAnalysis();
+  var k = res.kpi;
+  var pctDone = k.selisih > 0 ? Math.round((k.done / k.selisih) * 100) : 100;
+  setElTxt("cnt-so-rekap", fmtNum(k.selisih, 0) + " selisih");
+  setElTxt("cnt-so-detail", fmtNum(k.selisih, 0) + " item");
+
+  if(kpiEl){
+    kpiEl.innerHTML =
+      '<div class="kpi hl-blue"><div class="kpi-lbl">Total Item SO</div><div class="kpi-val">' + fmtNum(k.total, 0) + '</div><div class="kpi-sub">Cut-off: ' + escHtml(res.cutoff || "-") + ' • Gdg: ' + escHtml(res.gdgF) + '</div></div>' +
+      '<div class="kpi hl-red"><div class="kpi-lbl">Item Bermasalah (Selisih)</div><div class="kpi-val red">' + fmtNum(k.selisih, 0) + '</div><div class="kpi-sub">SO≠Mutasi: ' + fmtNum(k.selisihSOMut, 0) + ' • KS≠Mutasi: ' + fmtNum(k.selisihKSMut, 0) + '</div></div>' +
+      '<div class="kpi hl-amber"><div class="kpi-lbl">Net Selisih (SO − Mutasi)</div><div class="kpi-val">' + fmtNum(k.netSelisih, 0) + '</div><div class="kpi-sub">Kurang: ' + fmtNum(k.kurang, 0) + ' • Lebih: ' + fmtNum(k.lebih, 0) + '</div></div>' +
+      '<div class="kpi hl-amber"><div class="kpi-lbl">SO = KS &ne; Mutasi ERP</div><div class="kpi-val blue">' + fmtNum(k.erpMiss, 0) + '</div><div class="kpi-sub">Indikasi belum/salah input ERP</div></div>' +
+      '<div class="kpi hl-green"><div class="kpi-lbl">Progress Pengecekan</div><div class="kpi-val green">' + pctDone + '%</div><div class="kpi-sub">Done: ' + fmtNum(k.done, 0) + ' / ' + fmtNum(k.selisih, 0) + ' item selisih</div></div>';
+  }
+
+  if(catCard && catTbl){
+    catCard.style.display = "block";
+    if(metaEl) metaEl.textContent = "Cut-Off: " + (res.cutoff || "-") + " • " + res.cats.length + " Kategori";
+    var ch = '<thead><tr><th>Kategori</th><th class="num">Total Item</th><th class="num">Item Selisih</th><th class="num">QTY Mutasi (Tgl SO)</th><th class="num">Hasil Fisik SO</th><th class="num">Net Selisih (SO−Mutasi)</th><th class="num">SO=KS≠Mutasi</th><th class="num">Selisih Fisik Riil</th></tr></thead><tbody>';
+    for(var c = 0; c < res.cats.length; c++){
+      var ct = res.cats[c];
+      ch += '<tr style="cursor:pointer;" onclick="document.getElementById(\'so-kat\').value=\'' + escAttr(ct.kat) + '\';renderStockOpname();">' +
+        '<td><strong>' + escHtml(ct.kat) + '</strong></td>' +
+        '<td class="num">' + fmtNum(ct.total, 0) + '</td>' +
+        '<td class="num ' + (ct.selisih > 0 ? 'cell-err' : 'cell-ok') + '">' + fmtNum(ct.selisih, 0) + '</td>' +
+        '<td class="num">' + fmtNum(ct.qtyERP, 0) + '</td>' +
+        '<td class="num">' + fmtNum(ct.qtySO, 0) + '</td>' +
+        '<td class="num ' + (Math.abs(ct.netDiff) > 0.01 ? 'cell-err' : 'cell-ok') + '">' + fmtNum(ct.netDiff, 0) + '</td>' +
+        '<td class="num">' + fmtNum(ct.erpMiss, 0) + '</td>' +
+        '<td class="num">' + fmtNum(ct.realDiff, 0) + '</td>' +
+      '</tr>';
+    }
+    ch += '</tbody>';
+    catTbl.innerHTML = ch;
+  }
+
+  var katF = document.getElementById("so-kat") ? document.getElementById("so-kat").value : "all";
+  var diffF = document.getElementById("so-diff-filter") ? document.getElementById("so-diff-filter").value : "diff_any";
+  var diagF = document.getElementById("so-diag-filter") ? document.getElementById("so-diag-filter").value : "all";
+  var chkF = document.getElementById("so-chk-filter") ? document.getElementById("so-chk-filter").value : "all";
+  var sq = (document.getElementById("so-search") ? document.getElementById("so-search").value : "").toLowerCase().trim();
+
+  var filt = res.rows.filter(function(r){
+    if(katF !== "all" && r.kategori !== katF) return false;
+    if(diffF === "diff_any" && !r.isDiff) return false;
+    if(diffF === "so_mut" && !r.isDiffSOMut) return false;
+    if(diffF === "ks_mut" && !r.isDiffKSMut) return false;
+    if(diffF === "kurang" && !(r.diffERP < -0.01)) return false;
+    if(diffF === "lebih" && !(r.diffERP > 0.01)) return false;
+    if(diffF === "ok" && r.isDiff) return false;
+    if(diagF !== "all" && r.diagCode !== diagF) return false;
+    if(chkF === "pending" && r.isDone) return false;
+    if(chkF === "done" && !r.isDone) return false;
+    if(sq){
+      var hay = (r.namaBarang + " " + r.kategori + " " + r.batch + " " + r.rak + " " + r.keterangan).toLowerCase();
+      if(hay.indexOf(sq) < 0) return false;
+    }
+    return true;
+  });
+
+  if(badgeEl) badgeEl.textContent = fmtNum(filt.length, 0) + " item ditampilkan";
+
+  var MAX_SHOW = 500;
+  var showList = filt.slice(0, MAX_SHOW);
+  var h = '<thead><tr>' +
+    '<th class="ctr">Cek</th><th>Kategori</th><th>Nama Barang</th><th>Sat</th>' +
+    '<th class="num">QTY Mutasi (Tgl SO)</th><th class="num">Hasil Fisik SO</th><th class="num">Kartu Stock (Tgl SO)</th>' +
+    '<th class="num">Selisih (SO−Mutasi)</th><th class="num">Selisih (SO−KS)</th><th class="num">Selisih (KS−Mutasi)</th>' +
+    '<th>Diagnosa 3-Arah</th><th class="ctr">Detail</th>' +
+  '</tr></thead><tbody>';
+
+  if(showList.length === 0){
+    h += '<tr><td colspan="12" class="empty">Tidak ada item Stock Opname yang cocok dengan filter.</td></tr>';
+  } else {
+    for(var i = 0; i < showList.length; i++){
+      var rw = showList[i];
+      var trCls = rw.isDone ? "row-checked" : (rw.isDiff ? "row-anom" : "");
+      var dErpCls = Math.abs(rw.diffERP) > 0.01 ? "cell-err" : "cell-ok";
+      var dKsCls = rw.hasKS ? (Math.abs(rw.diffKS) > 0.01 ? "cell-err" : "cell-ok") : "";
+      var dKsMutCls = rw.hasKS ? (Math.abs(rw.diffKSMut) > 0.01 ? "cell-err" : "cell-ok") : "";
+      h += '<tr class="' + trCls + '">' +
+        '<td class="ctr"><button class="st-btn ' + (rw.isDone ? 'done' : 'koreksi') + '" onclick="toggleSORowDone(\'' + escAttr(rw.normKey) + '\')">' + (rw.isDone ? '✓ Done' : 'Cek') + '</button></td>' +
+        '<td><span class="badge b-gray">' + escHtml(rw.kategori) + '</span></td>' +
+        '<td><strong>' + escHtml(rw.namaBarang) + '</strong>' + (rw.rak ? '<div style="font-size:10.5px;color:#64748B;">Rak: ' + escHtml(rw.rak) + '</div>' : '') + '</td>' +
+        '<td>' + escHtml(rw.satuan) + '</td>' +
+        '<td class="num"><strong>' + fmtNum(rw.qtyERP, 0) + '</strong>' + (!rw.hasMut ? '<div style="font-size:9.5px;color:#94A3B8;">(dari file SO)</div>' : '') + '</td>' +
+        '<td class="num"><strong>' + fmtNum(rw.qtySO, 0) + '</strong></td>' +
+        '<td class="num">' + (rw.hasKS ? fmtNum(rw.qtyKS, 0) : '<span style="color:#94A3B8;">–</span>') + '</td>' +
+        '<td class="num ' + dErpCls + '">' + fmtNum(rw.diffERP, 0) + '</td>' +
+        '<td class="num ' + dKsCls + '">' + (rw.hasKS ? fmtNum(rw.diffKS, 0) : '<span style="color:#94A3B8;">–</span>') + '</td>' +
+        '<td class="num ' + dKsMutCls + '">' + (rw.hasKS ? fmtNum(rw.diffKSMut, 0) : '<span style="color:#94A3B8;">–</span>') + '</td>' +
+        '<td><span class="badge ' + rw.diagCls + '">' + escHtml(rw.diagLabel) + '</span></td>' +
+        '<td class="ctr">' + (rw.isDiff ? '<button class="btn btn-primary btn-xs" onclick="jumpToSODetailItem(\'' + escAttr(rw.normKey) + '\',\'' + escAttr(rw.namaBarang) + '\')">Kroscek Detail &rarr;</button>' : '<span style="color:#94A3B8;">–</span>') + '</td>' +
+      '</tr>';
+    }
+  }
+  h += '</tbody>';
+  mainTbl.innerHTML = h;
+
+  if(footEl){
+    footEl.innerHTML = '<span>Menampilkan ' + fmtNum(showList.length, 0) + ' dari ' + fmtNum(filt.length, 0) + ' item.' + (filt.length > MAX_SHOW ? ' Gunakan filter Kategori / Pencarian untuk mempersempit hasil.' : '') + '</span>';
+  }
+}
+window.renderStockOpname = renderStockOpname;
+
+/* ---------- SUB-TAB 2: KROSCEK DETAIL HASIL SO (SIDE-BY-SIDE KHUSUS BARANG SELISIH) ---------- */
+function getSODiffItemsMap(){
+  var scope = document.getElementById("sodet-scope") ? document.getElementById("sodet-scope").value : "any";
+  var res = computeStockOpnameAnalysis();
+  var map = {};
+  for(var i = 0; i < res.rows.length; i++){
+    var r = res.rows[i];
+    var keep = false;
+    if(scope === "any") keep = r.isDiff;
+    else if(scope === "so_mut") keep = r.isDiffSOMut;
+    else if(scope === "ks_mut") keep = r.isDiffKSMut;
+    else if(scope === "erp_miss") keep = (r.diagCode === "erp_miss");
+    if(keep) map[r.normKey] = r;
+  }
+  return { map: map, cutoff: res.cutoff, gdgF: res.gdgF };
+}
+
+function populateSODetailItemDropdown(preferredVal){
+  var sel = document.getElementById("sodet-item");
+  if(!sel) return;
+  var prev = (preferredVal !== undefined) ? preferredVal : sel.value;
+  var info = getSODiffItemsMap();
+  var diffKeys = Object.keys(info.map);
+  _sodetAllItemOptions = diffKeys.map(function(k){
+    var r = info.map[k];
+    return {
+      key: k,
+      label: r.namaBarang,
+      diffERP: r.diffERP,
+      diffKSMut: r.hasKS ? r.diffKSMut : null,
+      diagCode: r.diagCode
+    };
+  }).sort(function(a, b){
+    return Math.abs(b.diffERP) - Math.abs(a.diffERP) || a.label.localeCompare(b.label, "id-ID");
+  });
+  renderSODetailItemDropdownOptions(prev);
+}
+window.populateSODetailItemDropdown = populateSODetailItemDropdown;
+
+function renderSODetailItemDropdownOptions(preferredVal){
+  var sel = document.getElementById("sodet-item");
+  if(!sel) return;
+  var q = (document.getElementById("sodet-item-search") ? document.getElementById("sodet-item-search").value : "").toLowerCase().trim();
+  var list = _sodetAllItemOptions.filter(function(o){
+    if(!q) return true;
+    return o.label.toLowerCase().indexOf(q) >= 0 || o.key.toLowerCase().indexOf(q) >= 0;
+  });
+
+  var h = '<option value="all">Semua Barang Selisih (' + list.length + ' item • Maks 25 Tampil)</option>';
+  for(var i = 0; i < list.length; i++){
+    var o = list[i];
+    var tag = " [SO−Mut: " + fmtNum(o.diffERP, 0) + (o.diffKSMut !== null ? (" | KS−Mut: " + fmtNum(o.diffKSMut, 0)) : "") + "]";
+    h += '<option value="' + escAttr(o.key) + '">' + escHtml(o.label + tag) + '</option>';
+  }
+  sel.innerHTML = h;
+
+  if(preferredVal && preferredVal !== "all" && list.some(function(x){ return x.key === preferredVal; })){
+    sel.value = preferredVal;
+  } else if(list.length > 0){
+    sel.value = list[0].key;
+  } else {
+    sel.value = "all";
+  }
+}
+
+window.filterSODetailItemDropdown = function(){
+  var sel = document.getElementById("sodet-item");
+  var prev = sel ? sel.value : "";
+  renderSODetailItemDropdownOptions(prev);
+  renderSODetailKroscek();
+};
+
+function computeSODetailKroscekData(){
+  var info = getSODiffItemsMap();
+  var diffMap = info.map;
+  var cutoff = info.cutoff;
+  var gdgF = info.gdgF;
+  var itemF = document.getElementById("sodet-item") ? document.getElementById("sodet-item").value : "all";
+  var stF = document.getElementById("sodet-status") ? document.getElementById("sodet-status").value : "all";
+  var onlyUpto = document.getElementById("sodet-only-upto") ? document.getElementById("sodet-only-upto").checked : true;
+  var sq = (document.getElementById("sodet-search") ? document.getElementById("sodet-search").value : "").toLowerCase().trim();
+
+  var bk = buildKSMutBuckets("all", gdgF);
+  var keysToRun = [];
+  if(itemF && itemF !== "all" && diffMap[itemF]){
+    keysToRun = [itemF];
+  } else {
+    keysToRun = _sodetAllItemOptions.map(function(o){ return o.key; });
+  }
+
+  var MAX_BLOCKS = (itemF === "all") ? 25 : 1;
+  var MAX_ROWS = (itemF === "all") ? 800 : 10000;
+  var blocks = [];
+  var totalRows = 0;
+  var truncated = false;
+  var mrAll = parseMonthRangeKey("all");
+
+  for(var i = 0; i < keysToRun.length; i++){
+    if(blocks.length >= MAX_BLOCKS || totalRows >= MAX_ROWS){ truncated = true; break; }
+    var k = keysToRun[i];
+    var soRow = diffMap[k];
+    if(!soRow) continue;
+
+    var ksList = (bk.ksByItem[k] || []).filter(function(tx){
+      if(onlyUpto && cutoff && !tx.isSaldoAwal && tx.tanggal && tx.tanggal > cutoff) return false;
+      return true;
+    });
+    var mutList = (bk.mutByItem[k] || []).filter(function(m){
+      if(onlyUpto && cutoff && !isMutasiSaldoAwalRow(m) && m.tanggal && m.tanggal > cutoff) return false;
+      return true;
+    });
+
+    var single = computeKroscekKSVsMutasiForSingleItem(k, soRow.namaBarang, ksList, mutList, "all", mrAll);
+    single.soRow = soRow;
+
+    var filtRows = single.rows.filter(function(r){
+      if(stF === "diff_all" && r.status === "ok") return false;
+      if(stF === "only_ks" && r.status !== "only_ks") return false;
+      if(stF === "only_mut" && r.status !== "only_mut") return false;
+      if(stF === "ok" && r.status !== "ok") return false;
+      if(sq){
+        var hay = [
+          r.ks ? r.ks.noBukti : "",
+          r.ks ? r.ks.keterangan : "",
+          r.mut ? r.mut.noBukti : "",
+          r.mut ? r.mut.keterangan : "",
+          soRow.namaBarang
+        ].join(" ").toLowerCase();
+        if(hay.indexOf(sq) < 0) return false;
+      }
+      return true;
+    });
+
+    single.filteredRows = filtRows;
+    blocks.push(single);
+    totalRows += filtRows.length;
+  }
+
+  return { blocks: blocks, totalRows: totalRows, truncated: truncated, totalDiffItems: keysToRun.length, cutoff: cutoff, gdgF: gdgF };
+}
+
+function renderSODetailKroscek(){
+  var tbl = document.getElementById("sodet-main-tbl");
+  var bdg = document.getElementById("sodet-badge");
+  var foot = document.getElementById("sodet-foot");
+  if(!tbl) return;
+
+  if(state.soData.length === 0){
+    tbl.innerHTML = '<tbody><tr><td class="empty"><h4>Belum Ada Data Stock Opname</h4>Unggah file Hasil SO (<code>ICM - SO 17DEC26.xlsx</code>) terlebih dahulu untuk menjalankan Kroscek Detail Hasil SO.</td></tr></tbody>';
+    if(bdg) bdg.textContent = "Menunggu upload SO";
+    if(foot) foot.innerHTML = "";
+    return;
+  }
+
+  var res = computeSODetailKroscekData();
+  if(bdg) bdg.textContent = fmtNum(res.blocks.length, 0) + " barang selisih • " + fmtNum(res.totalRows, 0) + " baris";
+
+  var h = '<thead>' +
+    '<tr class="ksmut-top">' +
+      '<th colspan="6" class="ks-hd">KARTU STOCK GUDANG (EXCEL)</th>' +
+      '<th colspan="6" class="mut-hd">MUTASI PERSEDIAAN ERP (SISTEM)</th>' +
+      '<th colspan="3" class="cmp-hd">KROSCEK &amp; SELISIH</th>' +
+    '</tr>' +
+    '<tr class="ksmut-sub">' +
+      '<th>Tanggal</th><th>No. Bukti KS</th><th>Keterangan KS</th><th class="num">In (KS)</th><th class="num">Out (KS)</th><th class="num">Saldo KS</th>' +
+      '<th class="ksmut-sep">Tanggal</th><th>No. Bukti ERP</th><th>Keterangan ERP</th><th class="num">In (ERP)</th><th class="num">Out (ERP)</th><th class="num">Saldo ERP</th>' +
+      '<th class="ksmut-sep num">Selisih Qty</th><th class="num">Selisih Saldo</th><th class="ctr">Status</th>' +
+    '</tr></thead><tbody>';
+
+  if(res.blocks.length === 0){
+    h += '<tr><td colspan="15" class="empty">Tidak ada barang selisih yang cocok dengan filter saat ini.</td></tr>';
+  } else {
+    for(var b = 0; b < res.blocks.length; b++){
+      var blk = res.blocks[b];
+      var sr = blk.soRow;
+      var soBadges =
+        '<span class="badge b-blue">Fisik SO: ' + fmtNum(sr.qtySO, 0) + '</span> ' +
+        '<span class="badge b-green">Mutasi (Tgl SO): ' + fmtNum(sr.qtyERP, 0) + '</span> ' +
+        (sr.hasKS ? ('<span class="badge b-purple">Kartu Stock: ' + fmtNum(sr.qtyKS, 0) + '</span> ') : '') +
+        '<span class="badge ' + sr.diagCls + '">' + escHtml(sr.diagLabel) + '</span>';
+
+      h += '<tr class="ksmut-item-hd"><td colspan="15">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+          '<span><strong>' + escHtml(sr.namaBarang) + '</strong> <span style="font-weight:500;color:#475569;">(' + escHtml(sr.kategori) + ' • ' + fmtNum(blk.filteredRows.length, 0) + ' baris)</span></span>' +
+          '<span>' + soBadges + '</span>' +
+        '</div></td></tr>';
+
+      if(blk.filteredRows.length === 0){
+        h += '<tr><td colspan="15" style="text-align:center;color:#64748B;padding:12px;">Belum ada rincian transaksi pada Mutasi ERP maupun Kartu Stock untuk barang ini hingga tanggal cut-off.</td></tr>';
+      } else {
+        for(var r = 0; r < blk.filteredRows.length; r++){
+          var rw = blk.filteredRows[r];
+          var isAfter = (res.cutoff && !rw.isSA && rw.sortDate && rw.sortDate > res.cutoff);
+          var trCls = rw.isSA ? "ksmut-sa" : (rw.status === "ok" ? "ksmut-ok" : (rw.status === "diff" ? "ksmut-diff" : (rw.status === "only_ks" ? "ksmut-only-ks" : "ksmut-only-mut")));
+          var stBadge = rw.status === "ok" ? '<span class="badge b-green">✓ Cocok</span>'
+                      : (rw.status === "diff" ? '<span class="badge b-red">✗ Selisih Qty</span>'
+                      : (rw.status === "only_ks" ? '<span class="badge b-amber">Hanya di KS</span>'
+                      : '<span class="badge b-blue">Hanya di Mutasi</span>'));
+          if(isAfter) stBadge += ' <span class="badge b-amber">Setelah SO</span>';
+          var dqCls = Math.abs(rw.diffQty) > 0.01 ? "ksmut-err-cell" : "ksmut-ok-cell";
+          var dsCls = (rw.ks && rw.mut && Math.abs(rw.diffSaldo) > 0.01) ? "ksmut-err-cell" : "";
+
+          h += '<tr class="' + trCls + '">' +
+            '<td class="mono">' + (rw.ks ? escHtml(rw.ks.tanggal || "-") : "-") + '</td>' +
+            '<td class="mono">' + (rw.ks ? escHtml(rw.ks.noBukti) : "-") + '</td>' +
+            '<td style="max-width:190px;overflow:hidden;text-overflow:ellipsis;" title="' + escAttr(rw.ks ? rw.ks.keterangan : "") + '">' + (rw.ks ? escHtml(rw.ks.keterangan || "-") : "-") + '</td>' +
+            '<td class="num">' + (rw.ks && rw.ks.qtyIn ? fmtNum(rw.ks.qtyIn, 0) : "-") + '</td>' +
+            '<td class="num">' + (rw.ks && rw.ks.qtyOut ? fmtNum(rw.ks.qtyOut, 0) : "-") + '</td>' +
+            '<td class="num"><strong>' + (rw.ks ? fmtNum(rw.ks.saldo, 0) : "-") + '</strong></td>' +
+            '<td class="ksmut-sep mono">' + (rw.mut ? escHtml(rw.mut.tanggal || "-") : "-") + '</td>' +
+            '<td class="mono">' + (rw.mut ? escHtml(rw.mut.noBukti) : "-") + '</td>' +
+            '<td style="max-width:190px;overflow:hidden;text-overflow:ellipsis;" title="' + escAttr(rw.mut ? rw.mut.keterangan : "") + '">' + (rw.mut ? escHtml(rw.mut.keterangan || "-") : "-") + '</td>' +
+            '<td class="num">' + (rw.mut && rw.mut.qtyIn ? fmtNum(rw.mut.qtyIn, 0) : "-") + '</td>' +
+            '<td class="num">' + (rw.mut && rw.mut.qtyOut ? fmtNum(rw.mut.qtyOut, 0) : "-") + '</td>' +
+            '<td class="num"><strong>' + (rw.mut ? fmtNum(rw.mut.saldo, 0) : "-") + '</strong></td>' +
+            '<td class="ksmut-sep num ' + dqCls + '">' + (Math.abs(rw.diffQty) > 0.01 ? fmtNum(rw.diffQty, 0) : "0") + '</td>' +
+            '<td class="num ' + dsCls + '">' + (rw.ks && rw.mut ? fmtNum(rw.diffSaldo, 0) : "-") + '</td>' +
+            '<td class="ctr">' + stBadge + '</td>' +
+          '</tr>';
+        }
+      }
+
+      h += '<tr class="ksmut-tot">' +
+        '<td colspan="3">RINGKASAN SO: ' + escHtml(sr.namaBarang) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totKSIn, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totKSOut, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endKS, 0) + '</td>' +
+        '<td colspan="3" class="ksmut-sep">Fisik SO: ' + fmtNum(sr.qtySO, 0) + ' | SO−Mutasi: ' + fmtNum(sr.diffERP, 0) + (sr.hasKS ? (' | SO−KS: ' + fmtNum(sr.diffKS, 0)) : '') + '</td>' +
+        '<td class="num">' + fmtNum(blk.totMutIn, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.totMutOut, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endMut, 0) + '</td>' +
+        '<td class="ksmut-sep num">' + fmtNum(sr.diffERP, 0) + '</td>' +
+        '<td class="num">' + fmtNum(blk.endDiff, 0) + '</td>' +
+        '<td class="ctr">SELISIH</td>' +
+      '</tr>';
+    }
+  }
+  h += '</tbody>';
+  tbl.innerHTML = h;
+
+  if(foot){
+    var note = res.truncated
+      ? ('Menampilkan maks 25 barang selisih / 800 baris dari ' + fmtNum(res.totalDiffItems, 0) + ' barang selisih agar browser tetap ringan. Pilih 1 barang spesifik pada dropdown <strong>Barang Selisih</strong>.')
+      : ('Total ' + fmtNum(res.blocks.length, 0) + ' barang selisih • ' + fmtNum(res.totalRows, 0) + ' baris transaksi dibandingkan.');
+    foot.innerHTML = '<span>' + note + '</span>';
+  }
+}
+window.renderSODetailKroscek = renderSODetailKroscek;
+
+window.exportStockOpnameExcel = function(){
+  if(state.soData.length === 0){ showToast("Belum ada data Stock Opname untuk diexport.", "err"); return; }
+  var res = computeStockOpnameAnalysis();
+  var h = '<p><strong>Analisa Selisih Stock Opname 3-Arah</strong> — Cut-Off: ' + escHtml(res.cutoff || "-") + ' | Gudang: ' + escHtml(res.gdgF) + '</p>' +
+    '<table><tr><th class="hd">No</th><th class="hd">Kategori</th><th class="hd">Nama Barang</th><th class="hd">Satuan</th><th class="hd">QTY Mutasi (Tgl SO)</th><th class="hd">Hasil Fisik SO</th><th class="hd">Kartu Stock (Tgl SO)</th><th class="hd">Selisih (SO-Mutasi)</th><th class="hd">Selisih (SO-KS)</th><th class="hd">Selisih (KS-Mutasi)</th><th class="hd">Diagnosa 3-Arah</th><th class="hd">Status Cek</th></tr>';
+  for(var i = 0; i < res.rows.length; i++){
+    var r = res.rows[i];
+    var cls = r.isDiff ? "err" : "ok";
+    h += '<tr><td>' + (i+1) + '</td><td>' + escHtml(r.kategori) + '</td><td>' + escHtml(r.namaBarang) + '</td><td>' + escHtml(r.satuan) + '</td>' +
+      '<td class="n">' + r.qtyERP + '</td><td class="n">' + r.qtySO + '</td><td class="n">' + (r.hasKS ? r.qtyKS : "") + '</td>' +
+      '<td class="n ' + cls + '">' + r.diffERP + '</td><td class="n">' + (r.hasKS ? r.diffKS : "") + '</td><td class="n">' + (r.hasKS ? r.diffKSMut : "") + '</td>' +
+      '<td class="' + cls + '">' + escHtml(r.diagLabel) + '</td><td>' + (r.isDone ? "Done" : "Belum") + '</td></tr>';
+  }
+  h += '</table>';
+  downloadStyledXls("Analisa_Stock_Opname_3Arah_ICM", "Analisa SO 3-Arah", h);
+};
+
+window.exportSODetailKroscekExcel = function(){
+  if(state.soData.length === 0){ showToast("Belum ada data Stock Opname untuk diexport.", "err"); return; }
+  var res = computeSODetailKroscekData();
+  if(res.blocks.length === 0){ showToast("Tidak ada barang selisih untuk diexport.", "err"); return; }
+  var h = '<table><tr>' +
+    '<th class="hd">Barang</th><th class="hd">Fisik SO</th><th class="hd">Mutasi (Tgl SO)</th><th class="hd">Selisih SO-Mut</th>' +
+    '<th class="hd">Tgl KS</th><th class="hd">No. Bukti KS</th><th class="hd">Ket KS</th><th class="hd">In KS</th><th class="hd">Out KS</th><th class="hd">Saldo KS</th>' +
+    '<th class="hd">Tgl ERP</th><th class="hd">No. Bukti ERP</th><th class="hd">Ket ERP</th><th class="hd">In ERP</th><th class="hd">Out ERP</th><th class="hd">Saldo ERP</th>' +
+    '<th class="hd">Selisih Qty</th><th class="hd">Selisih Saldo</th><th class="hd">Status</th></tr>';
+  for(var b = 0; b < res.blocks.length; b++){
+    var blk = res.blocks[b], sr = blk.soRow;
+    for(var r = 0; r < blk.filteredRows.length; r++){
+      var rw = blk.filteredRows[r];
+      var cls = rw.status === "ok" ? "ok" : (rw.status === "diff" ? "err" : "warn");
+      var stLbl = rw.status === "ok" ? "Cocok" : (rw.status === "diff" ? "Selisih Qty" : (rw.status === "only_ks" ? "Hanya di KS" : "Hanya di Mutasi"));
+      h += '<tr><td>' + escHtml(sr.namaBarang) + '</td><td class="n">' + sr.qtySO + '</td><td class="n">' + sr.qtyERP + '</td><td class="n err">' + sr.diffERP + '</td>' +
+        '<td>' + (rw.ks ? escHtml(rw.ks.tanggal) : "") + '</td><td>' + (rw.ks ? escHtml(rw.ks.noBukti) : "") + '</td><td>' + (rw.ks ? escHtml(rw.ks.keterangan) : "") + '</td>' +
+        '<td class="n">' + (rw.ks ? rw.ks.qtyIn : 0) + '</td><td class="n">' + (rw.ks ? rw.ks.qtyOut : 0) + '</td><td class="n">' + (rw.ks ? rw.ks.saldo : 0) + '</td>' +
+        '<td>' + (rw.mut ? escHtml(rw.mut.tanggal) : "") + '</td><td>' + (rw.mut ? escHtml(rw.mut.noBukti) : "") + '</td><td>' + (rw.mut ? escHtml(rw.mut.keterangan) : "") + '</td>' +
+        '<td class="n">' + (rw.mut ? rw.mut.qtyIn : 0) + '</td><td class="n">' + (rw.mut ? rw.mut.qtyOut : 0) + '</td><td class="n">' + (rw.mut ? rw.mut.saldo : 0) + '</td>' +
+        '<td class="n ' + cls + '">' + rw.diffQty + '</td><td class="n ' + cls + '">' + (rw.ks && rw.mut ? rw.diffSaldo : 0) + '</td><td class="' + cls + '">' + stLbl + '</td></tr>';
+    }
+  }
+  h += '</table>';
+  downloadStyledXls("Kroscek_Detail_Selisih_SO_ICM", "Detail Selisih SO", h);
+};
+
 
 function renderKroscekPersediaanHTMLView(){
   var hasHtml = !!(state.kroscekPersediaanHTML && state.kroscekPersediaanHTML.html);
@@ -18520,10 +20352,11 @@ function populatePeriodDropdowns(){
   for(var t3 = 0; t3 < state.pphData.length; t3++) if(state.pphData[t3].tahun) yearsSet[state.pphData[t3].tahun] = true;
   for(var a1 = 0; a1 < state.arListData.length; a1++) if(state.arListData[a1].tahun) yearsSet[state.arListData[a1].tahun] = true;
   for(var a2 = 0; a2 < state.apListData.length; a2++) if(state.apListData[a2].tahun) yearsSet[state.apListData[a2].tahun] = true;
+  for(var ktx = 0; ktx < state.kartuStockTxData.length; ktx++) if(state.kartuStockTxData[ktx].tahun) yearsSet[state.kartuStockTxData[ktx].tahun] = true;
 
   var years = Object.keys(yearsSet).sort().reverse();
-  var yIds = ["sum-year","gl-year","glsum-year","glpk-year","sls-year","hp-year","hpp-year","pdash-year","fp-year","afp-year","shpp-year","skhpp-year","sdash-year","buy-year","inv-year","ks-year","tax-year","lk-year","ar-year","ap-year","chat-year"];
-  var mRangePfxs = ["sum","gl","glsum","glpk","sls","hpp","fp","shpp","buy","inv","ks","tax","lk"];
+  var yIds = ["sum-year","gl-year","glsum-year","glpk-year","sls-year","hp-year","hpp-year","pdash-year","fp-year","afp-year","shpp-year","skhpp-year","sdash-year","buy-year","inv-year","ks-year","ksmut-year","tax-year","lk-year","ar-year","ap-year","chat-year"];
+  var mRangePfxs = ["sum","gl","glsum","glpk","sls","hpp","fp","shpp","buy","inv","ks","ksmut","tax","lk"];
   var mIds = ["chat-month","ar-list-month","ar-kc-month","ar-month","ap-list-month","ap-kc-month","ap-month"];
   for(var mrI = 0; mrI < mRangePfxs.length; mrI++){
     mIds.push(mRangePfxs[mrI] + "-month");
@@ -21110,11 +22943,10 @@ window.onDropFile = function(ev, kind){
   }
 };
 window.handleFileSelect = function(ev, kind){
-  if(ev.target && ev.target.files && ev.target.files[0]){
-    var pickedFile = ev.target.files[0];
-    try { ev.target.value = ""; } catch(e){}
-    processUploadedFile(pickedFile, kind);
-  }
+  if(!ev || !ev.target || !ev.target.files || !ev.target.files[0]) return;
+  var pickedFile = ev.target.files[0];
+  try { ev.target.value = ""; } catch(e){}
+  processUploadedFile(pickedFile, kind);
 };
 
 function setUploadCardUI(kind, status, pct, txt, metaHtml, errMsg){
@@ -21166,6 +22998,31 @@ function setUploadCardUI(kind, status, pct, txt, metaHtml, errMsg){
 
 async function processUploadedFile(file, kind){
   var t0 = performance.now();
+  var uploadFields = {
+    gl:["glData","glSaldoAwal"], mut:["mutasiData"], sls:["salesData"],
+    bb:["bahanBakuData"], bj:["barangJadiData"], pk:["pkData"], pm:["pmData"],
+    pph:["pphData"], ks:["kartuStockData","kartuStockTxData","kartuStockMeta","ksMap"],
+    ar:["arKartuData","arKartuMeta","arListData","arListMeta"],
+    ap:["apKartuData","apKartuMeta","apListData","apListMeta"],
+    so:["soData","soMeta","soRowStatus"]
+  };
+  window.__icmUploadLocks = window.__icmUploadLocks || {};
+  if(window.__icmUploadLocks[kind]){
+    showToast("Upload " + kind.toUpperCase() + " sedang diproses. Tunggu sampai selesai.", "err");
+    return false;
+  }
+  if(!file || !file.name) { showToast("File tidak valid.", "err"); return false; }
+  var ext = (file.name.split(".").pop() || "").toLowerCase();
+  if(["xls","xlsx","csv","txt"].indexOf(ext) < 0){
+    showToast("Format file tidak didukung. Gunakan XLS, XLSX, CSV, atau TXT.", "err");
+    return false;
+  }
+  if(!file.size){ showToast("File kosong (0 byte), data tidak diubah.", "err"); return false; }
+  window.__icmUploadLocks[kind] = true;
+  var previous = {};
+  (uploadFields[kind] || []).forEach(function(key){ previous[key] = state[key]; });
+  var previousMeta = state.fileMeta ? state.fileMeta[kind] : null;
+  var completed = false;
   var setProg = function(p, t){ setUploadCardUI(kind, "loading", p, t); };
   try {
     var res = await readFileToRows(file, kind, setProg);
@@ -21255,11 +23112,13 @@ async function processUploadedFile(file, kind){
     } else if(kind === "ks"){
       var parsedKS = parseKartuStockRows(res.rows, file.name);
       state.kartuStockData = parsedKS.rows;
+      state.kartuStockTxData = parsedKS.txRows || [];
       state.kartuStockMeta = { tanggal: parsedKS.tanggal, gudang: parsedKS.gudang };
-      count = state.kartuStockData.length;
+      count = state.kartuStockTxData.length > 0 ? state.kartuStockTxData.length : state.kartuStockData.length;
       minD = parsedKS.tanggal || "-";
       maxD = parsedKS.tanggal || "-";
       autoMapKartuStock(false);
+      populateKSMutDropdowns();
     } else if(kind === "ar"){
       var parsedKC = parseKartuCustomerRows(res.rows, file.name);
       state.arKartuData = parsedKC.customers;
@@ -21280,8 +23139,18 @@ async function processUploadedFile(file, kind){
       count = parsedKS_AP.suppliers.length;
       minD = parsedKS_AP.meta.periodStart || "-";
       maxD = parsedKS_AP.meta.periodEnd || "-";
+    } else if(kind === "so"){
+      var parsedSO = parseStockOpnameRows(res.rows, file.name);
+      if(!parsedSO || !Array.isArray(parsedSO.rows)) throw new Error("Format file Stock Opname tidak dikenali.");
+      state.soData = parsedSO.rows;
+      state.soMeta = { tanggal: parsedSO.tanggal || "", gudang: parsedSO.gudang || "", fileName: file.name };
+      count = state.soData.length;
+      minD = parsedSO.tanggal || "-";
+      maxD = parsedSO.tanggal || "-";
+      populateSOFilterDropdowns();
     }
 
+    if(count <= 0) throw new Error("Tidak ada baris data valid yang berhasil dibaca. Data sebelumnya tetap dipertahankan.");
     setProg(92, "Menjalankan mesin kroscek & analisa...");
     await yieldUI(20);
     var dur = ((performance.now() - t0) / 1000).toFixed(2);
@@ -21297,10 +23166,17 @@ async function processUploadedFile(file, kind){
       extraMsg = " • " + fmtNum(saCnt, 0) + " Saldo Awal + " + fmtNum(count - saCnt, 0) + " Transaksi";
     }
     showToast("Berhasil upload " + file.name + " (" + fmtNum(count) + " baris" + extraMsg + " • " + dur + " dtk)", "ok");
+    completed = true;
   } catch(err){
+    Object.keys(previous).forEach(function(key){ state[key] = previous[key]; });
+    if(state.fileMeta) state.fileMeta[kind] = previousMeta;
     setUploadCardUI(kind, "err", 100, "", "", err.message || String(err));
-    showToast("Gagal upload " + file.name + ": " + (err.message || err), "err");
+    showToast("Gagal upload " + file.name + ": " + (err.message || err) + ". Data lama dipertahankan.", "err");
+    return false;
+  } finally {
+    window.__icmUploadLocks[kind] = false;
   }
+  return completed;
 }
 
 function renderUploadMeta(kind){
@@ -21322,7 +23198,8 @@ window.resetDataset = function(kind){
   if(kind === "pk"){ state.pkData = []; }
   if(kind === "pm"){ state.pmData = []; }
   if(kind === "pph"){ state.pphData = []; }
-  if(kind === "ks"){ state.kartuStockData = []; state.kartuStockMeta = { tanggal: "", gudang: "CRP" }; }
+  if(kind === "so"){ state.soData = []; state.soMeta = { tanggal: "", gudang: "", fileName: "" }; state.soRowStatus = {}; }
+  if(kind === "ks"){ state.kartuStockData = []; state.kartuStockTxData = []; state.kartuStockMeta = { tanggal: "", gudang: "CRP" }; }
   if(kind === "ar"){ state.arKartuData = []; state.arKartuMeta = { periodStart: "", periodEnd: "", tanggal: "", sourceType: "kartu" }; state.arListData = []; state.arListMeta = { tanggal: "" }; }
   if(kind === "ap"){ state.apKartuData = []; state.apKartuMeta = { periodStart: "", periodEnd: "", tanggal: "", sourceType: "kartu" }; state.apListData = []; state.apListMeta = { tanggal: "" }; }
   state.fileMeta[kind] = null;
@@ -21346,6 +23223,10 @@ function buildBackupPayload(){
     pmData: state.pmData,
     pphData: state.pphData,
     kartuStockData: state.kartuStockData,
+    kartuStockTxData: state.kartuStockTxData,
+    soData: state.soData,
+    soMeta: state.soMeta,
+    soRowStatus: state.soRowStatus || {},
     kartuStockMeta: state.kartuStockMeta,
     arKartuData: state.arKartuData,
     arKartuMeta: state.arKartuMeta,
@@ -21392,6 +23273,10 @@ function applyBackupPayload(data){
   state.pmData = Array.isArray(data.pmData) ? data.pmData : [];
   state.pphData = Array.isArray(data.pphData) ? data.pphData : [];
   state.kartuStockData = Array.isArray(data.kartuStockData) ? data.kartuStockData : [];
+  state.kartuStockTxData = Array.isArray(data.kartuStockTxData) ? data.kartuStockTxData : [];
+  state.soData = Array.isArray(data.soData) ? data.soData : [];
+  state.soMeta = data.soMeta || { tanggal: "", gudang: "CRP", fileName: "" };
+  if(data.soRowStatus) state.soRowStatus = data.soRowStatus;
   state.kartuStockMeta = data.kartuStockMeta || { tanggal: "", gudang: "CRP" };
   state.arKartuData = Array.isArray(data.arKartuData) ? data.arKartuData : [];
   state.arKartuMeta = data.arKartuMeta || { periodStart: "", periodEnd: "", tanggal: "", sourceType: "kartu" };
@@ -22564,7 +24449,10 @@ function updateSubtabBadges(){
     ksDiffCnt = computeKroscekKSData().kpi.diff;
   }
   setElTxt("cnt-inv-ks", state.kartuStockData.length > 0 ? (fmtNum(ksDiffCnt, 0) + " selisih") : "Upload KS");
+  setElTxt("cnt-inv-ksmut", state.kartuStockTxData.length > 0 ? (fmtNum(state.kartuStockTxData.length, 0) + " trx") : "Upload KS");
   setElTxt("cnt-inv-krosgl", (state.kroscekPersediaanHTML && state.kroscekPersediaanHTML.html) ? "✓ Dimuat" : "Upload HTML");
+  var nbSo = document.getElementById("nb-so");
+  if(nbSo){ var soDiffN = state.soData.length > 0 ? computeStockOpnameAnalysis().kpi.selisih : 0; nbSo.textContent = fmtNum(soDiffN, 0); nbSo.className = "nav-badge " + (state.soData.length > 0 ? (soDiffN > 0 ? "red" : "green") : ""); }
   var nbInv = document.getElementById("nb-persediaan");
   if(nbInv){
     nbInv.textContent = state.kartuStockData.length > 0 ? fmtNum(ksDiffCnt, 0) : fmtNum(invSkuCnt, 0);
@@ -22712,6 +24600,8 @@ function updateHeaderPills(){
   if(p9){ p9.className = "pill" + (state.kartuStockData.length > 0 ? " ok" : ""); p9.innerHTML = '<span class="pill-dot"></span>KS: ' + fmtNum(state.kartuStockData.length); }
   var p10 = document.getElementById("pill-ar");
   var p11 = document.getElementById("pill-ap");
+  var p12 = document.getElementById("pill-so");
+  if(p12){ p12.className = "pill" + (state.soData.length > 0 ? " ok" : ""); p12.innerHTML = '<span class="pill-dot"></span>SO: ' + fmtNum(state.soData.length); }
   var arCntPill = state.arKartuData.length > 0 ? state.arKartuData.length : state.arListData.length;
   if(p10){ p10.className = "pill" + (arCntPill > 0 ? " ok" : ""); p10.innerHTML = '<span class="pill-dot"></span>AR: ' + fmtNum(arCntPill); }
   var apCntPill = state.apKartuData.length > 0 ? state.apKartuData.length : state.apListData.length;
@@ -22802,7 +24692,12 @@ window.refreshAllData = function(silent){
   safeRunStep(renderPembelian);
   safeRunStep(populateInvGudangDropdown);
   safeRunStep(renderPersediaan);
+  safeRunStep(populateKSMutDropdowns);
+  if(state.invTab === "ksmut") safeRunStep(renderKroscekKSVsMutasi);
   safeRunStep(renderKroscekPersediaanHTMLView);
+  safeRunStep(populateSOFilterDropdowns);
+  safeRunStep(renderStockOpname);
+  if(state.soTab === "detail"){ safeRunStep(populateSODetailItemDropdown); safeRunStep(renderSODetailKroscek); }
   safeRunStep(renderPerpajakan);
   safeRunStep(renderLaporanKeuangan);
   safeRunStep(populateARKartuCustDropdown);
@@ -32000,7 +33895,7 @@ function enhanceTableWithColumnFilters(tbl){
 function scanAllTablesForColumnFilters(){
   var content = document.querySelector("main.content");
   if(!content) return;
-  var tbls = content.querySelectorAll("table.dt");
+  var tbls = content.querySelectorAll("table.dt, table.ksmut-tbl");
   for(var i = 0; i < tbls.length; i++){
     enhanceTableWithColumnFilters(tbls[i]);
   }
